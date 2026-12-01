@@ -29,6 +29,8 @@ TAGS = {
 # (date ISO, date FR, date EN, [(tag, texte FR, texte EN), …]) — du plus récent au plus ancien
 ENTRIES = [
   ("2026-12-01", "1er décembre 2026", "1 December 2026", [
+    ("app", "Paiements pilotes rouverts sur l'adresse principale (0,001 π, en Pi réels, uniquement en Pi), pour que les Pioneers et l'équipe de Pi Network puissent essayer réellement l'application. Tant que le portefeuille de l'application n'est pas connecté, Pi Network dirige ces paiements vers le portefeuille du développeur de l'application. Aucun jeton GTCπ n'est émis depuis l'adresse principale.",
+            "Pilot payments reopened on the main address (0.001 π, in real Pi, in Pi only), so that Pioneers and the Pi Network team can really try the app. Until the app's own wallet is connected, Pi Network routes these payments to the wallet of the app's developer. No GTCπ token is issued from the main address."),
     ("app", "Conformité aux règles d'inscription de Pi : la valeur estimée d'un actif ne s'exprime plus qu'en Pi, sur toutes les pages (plus de USD, XOF ni EUR). La carte de localisation s'affiche désormais dans l'application, sans ouvrir de site extérieur. Les liens vers des sites extérieurs (explorateur Stellar, historique du code) sont remplacés par des références à copier. La politique de confidentialité mentionne OpenStreetMap, qui affiche la carte.",
             "Compliance with Pi's listing rules: an asset's estimated value is now expressed in Pi only, on every page (no more USD, XOF or EUR). The location map now opens inside the app, without leaving for an external site. Links to external sites (Stellar explorer, code history) are replaced by references to copy. The privacy policy now lists OpenStreetMap, which draws the map."),
   ]),

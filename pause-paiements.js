@@ -1,7 +1,8 @@
-/* GeoTerraChain QFS — paiements Pi en pause sur l'adresse principale
+/* GeoTerraChain QFS — pause des paiements Pi (interrupteur) et adresse principale
    L'adresse https://hilaila.github.io est enregistrée chez Pi Network comme application
-   Mainnet : un paiement signé y prélèverait de vrais Pi. Tant que Pi n'a pas validé
-   l'application, les paiements y sont en pause :
+   Mainnet : un paiement signé y prélève de vrais Pi. Paiements en pause du 28 octobre 2026
+   à décembre 2026, puis rouverts (ADRESSES_EN_PAUSE vide). Pour remettre une pause, ajouter
+   l'adresse dans ADRESSES_EN_PAUSE ; pendant une pause :
      1. bandeau d'information en haut des pages de paiement ;
      2. boutons de paiement renommés « Paiements en pause » (ils restent utilisables au
         clavier et affichent l'explication) ;
@@ -14,9 +15,11 @@
   "use strict";
   if (window.GTCPaiements) return;
 
-  var ADRESSES_EN_PAUSE = ["hilaila.github.io"];
+  var ADRESSES_EN_PAUSE = []; // paiements ouverts partout
   var forcer = /[?&]pause-paiements=1(&|$)/.test(location.search); // aperçu et tests
   var pause = forcer || ADRESSES_EN_PAUSE.indexOf(location.hostname) !== -1;
+  // Adresse principale = application Mainnet, en pause ou non.
+  var principale = forcer || /[?&]adresse-principale=1(&|$)/.test(location.search) || location.hostname === "hilaila.github.io";
 
   var TXT = {
     fr: {
@@ -43,8 +46,8 @@
   window.GTCPaiements = {
     pause: pause,
     // Adresse principale = application Mainnet : aucun jeton GTCπ n'y est émis (règles Pi :
-    // transactions uniquement en Pi). ?pause-paiements=1 la simule pour un aperçu.
-    adressePrincipale: pause,
+    // transactions uniquement en Pi). ?adresse-principale=1 la simule pour un aperçu.
+    adressePrincipale: principale,
     bouton: function () { return t("bouton"); },
     message: function () { return t("clic"); }
   };

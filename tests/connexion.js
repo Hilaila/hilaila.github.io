@@ -205,6 +205,25 @@ async function attendre(page, cible, max = 8000) {
   check(pm.unites === "PI", "Tokeniser : valeur du terrain en Pi uniquement (aucune devise classique)");
   await r.ctx.close();
 
+  // 6 bis. Adresse principale, paiements rouverts (décembre 2026) ; ?adresse-principale=1 la simule.
+  r = await enAttente("tokenisation.html?adresse-principale=1", "#piLoginBtn", null);
+  const po = await r.page.evaluate(async () => {
+    state.submissionId = "GTC-T"; renderResultBox();
+    const b = document.getElementById("payNowBtn");
+    const res = { pause: GTCPaiements.pause, principale: GTCPaiements.adressePrincipale, bandeau: !!document.getElementById("gtc-pause"),
+      label: b.textContent.trim(), attr: b.hasAttribute("data-gtc-paiement"), note: (document.querySelector(".test-note") || {}).textContent || "" };
+    state.accessToken = "jeton"; state.paymentCompleted = true; state.burn = { offer: 1 };
+    await triggerMint();
+    res.box = document.getElementById("resultBox").textContent;
+    return res;
+  });
+  check(po.pause === false && po.principale === true && !po.bandeau, "Adresse principale : paiements ouverts, aucun bandeau de pause");
+  check(/Payer 0[.,]001 π/.test(po.label) && !po.attr, "Adresse principale : bouton « Payer 0,001 π (pilote) »");
+  check(/aucun jeton n'est émis/.test(po.note) && /portefeuille du développeur/.test(po.note), "Adresse principale : la note annonce Pi réels, aucun jeton et la destination des paiements");
+  check(!r.appels.some(a => /tokenization\/mint/.test(a)) && /Aucun jeton n'est émis depuis l'adresse principale/.test(po.box), "Adresse principale (paiements ouverts) : toujours aucun jeton émis");
+  check(r.errs.length === 0, "Adresse principale (paiements ouverts) : aucune erreur JavaScript");
+  await r.ctx.close();
+
   // 7. Règles d'inscription Pi : valeur estimée en Pi uniquement, carte affichée dans l'application.
   for (const pg of ["tokenisation.html", "tokenisation-testnet.html"]) {
     const o = await ouvrir(browser, pg, "ok");
