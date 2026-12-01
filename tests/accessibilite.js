@@ -76,7 +76,7 @@ function collect() {
   window.__a11yEls = els;
   window.__a11yOut = [];
   const st = document.createElement("style"); st.id = "a11y-hide";
-  st.textContent = "*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;caret-color:transparent!important;transition:none!important}[data-a11y-gt]{background-image:none!important}::placeholder{color:transparent!important}";
+  st.textContent = "*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;caret-color:transparent!important;transition:none!important}[data-a11y-gt]{background-image:none!important}::placeholder{color:transparent!important}";
   document.head.appendChild(st);
   return { n: els.length, height: document.documentElement.scrollHeight };
 }

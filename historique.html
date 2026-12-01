@@ -873,7 +873,7 @@ function render() {
     let hash = "";
     if (e.txid) hash += `<div class="hash"><code><b>${t("txid")}</b> ${esc(e.txid)}</code><button type="button" data-copy="${esc(e.txid)}">${t("copy")}</button></div>`;
     if (Array.isArray(e.files) && e.files.length) hash += `<div class="docs">${e.files.map(f => `<div class="doc"><span>📄 ${esc(f.name)} · ${(Number(f.size) / 1024).toLocaleString(loc(), { maximumFractionDigits: 0 })} ${LANG === "en" ? "KB" : "Ko"}</span>${f.sha256 ? `<code>${esc(String(f.sha256).slice(0, 12))}…</code>` : ""}${f.path ? `<button type="button" data-doc="${esc(f.path)}">${t("doc_open")}</button>` : ""}</div>`).join("")}</div>`;
-    if (e.stellar_tx) hash += `<div class="hash"><code><b>${t("stx")}</b> <a href="https://stellar.expert/explorer/testnet/tx/${encodeURIComponent(e.stellar_tx)}" target="_blank" rel="noopener">${esc(e.stellar_tx)}</a></code><button type="button" data-copy="${esc(e.stellar_tx)}">${t("copy")}</button></div>`;
+    if (e.stellar_tx) hash += `<div class="hash"><code><b>${t("stx")}</b> ${esc(e.stellar_tx)}</code><button type="button" data-copy="${esc(e.stellar_tx)}">${t("copy")}</button></div>`;
     html += `<div class="ev ${esc(e.type)}"><div class="l1"><b>@${esc(e.username)} · <span>${esc(t("t_" + e.type))}</span></b><time>${fmtTime(e.at)}</time></div>
       <div class="l2">${parts.join(" · ")}${e.manual ? `<em>${t("manual")}</em>` : ""}</div>${hash}</div>`;
   });

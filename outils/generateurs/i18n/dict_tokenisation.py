@@ -52,6 +52,8 @@ EXACT = {
  "Les coordonnées de l'actif apparaîtront ici.": "The asset's coordinates will appear here.",
  "Confirmer localisation →": "Confirm location →",
  "📍 Actif localisé": "📍 Asset located",
+ "Carte : emplacement de l'actif": "Map: asset location",
+ "Vérifiable avec ce numéro dans un explorateur Stellar (Testnet).": "Can be checked with this number in a Stellar explorer (Testnet).",
  # Étape 5
  "5. Documents fonciers": "5. Land documents",
  "Ajoutez les pièces nécessaires à la vérification.": "Add the documents needed for verification.",

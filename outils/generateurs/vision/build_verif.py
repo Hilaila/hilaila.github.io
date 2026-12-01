@@ -13,7 +13,6 @@ addrs = []
 for a in re.findall(r"\bG[A-Z2-7]{55}\b", old):
     if a not in addrs: addrs.append(a)
 ISSUER, LEGACY1, LEGACY2 = addrs[0], addrs[1], addrs[2]
-EXPLORER = f"https://stellar.expert/explorer/testnet/account/{ISSUER}"
 
 I.update({
   "copy": '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
@@ -153,9 +152,7 @@ page = f'''<!DOCTYPE html>
     <div class="glass">
       <span class="lbl">{T("Adresse de l'émetteur (Issuer)", "Issuer address")}</span>
       {addr_block(ISSUER)}
-      <div class="cta" style="justify-content:flex-start">
-        <a class="btn btn-gold" href="{EXPLORER}" target="_blank" rel="noopener">{ic("ext")}{T("Voir sur StellarExpert", "View on StellarExpert")}</a>
-      </div>
+      <p style="margin:12px 0 0;font-size:13px;line-height:1.55;color:var(--muted)">{T("Pour vérifier, copiez cette adresse et collez-la dans un explorateur de la blockchain Stellar (réseau Testnet).", "To check, copy this address and paste it into a Stellar blockchain explorer (Testnet network).")}</p>
     </div>
   </section>
 

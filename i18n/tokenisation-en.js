@@ -91,6 +91,8 @@ window.GTC_EN = {
  "Les coordonnées de l'actif apparaîtront ici.": "The asset's coordinates will appear here.",
  "Confirmer localisation →": "Confirm location →",
  "📍 Actif localisé": "📍 Asset located",
+ "Carte : emplacement de l'actif": "Map: asset location",
+ "Vérifiable avec ce numéro dans un explorateur Stellar (Testnet).": "Can be checked with this number in a Stellar explorer (Testnet).",
  "5. Documents fonciers": "5. Land documents",
  "Ajoutez les pièces nécessaires à la vérification.": "Add the documents needed for verification.",
  "📄 Les documents doivent être authentiques, lisibles et liés à l'actif déclaré.": "📄 Documents must be genuine, legible and related to the declared asset.",

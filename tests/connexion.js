@@ -205,6 +205,27 @@ async function attendre(page, cible, max = 8000) {
   check(pm.unites === "PI", "Tokeniser : valeur du terrain en Pi uniquement (aucune devise classique)");
   await r.ctx.close();
 
+  // 7. Règles d'inscription Pi : valeur estimée en Pi uniquement, carte affichée dans l'application.
+  for (const pg of ["tokenisation.html", "tokenisation-testnet.html"]) {
+    const o = await ouvrir(browser, pg, "ok");
+    const fenetres = []; o.ctx.on("page", p => fenetres.push(p.url()));
+    const res = await o.page.evaluate(() => {
+      const unites = [...document.querySelectorAll("#valueUnit option")].map(x => x.value).join(",");
+      document.getElementById("latitude").value = "5.3"; document.getElementById("longitude").value = "-4";
+      showLocation();
+      const f = document.querySelector("#mapPreview iframe");
+      return { unites, src: f ? f.getAttribute("src") : "", sandbox: f ? f.getAttribute("sandbox") || "" : "", titre: f ? f.getAttribute("title") : "" };
+    });
+    await o.page.waitForTimeout(400);
+    check(res.unites === "PI", `${pg} : valeur estimée en Pi uniquement`);
+    check(/^https:\/\/www\.openstreetmap\.org\/export\/embed\.html\?bbox=/.test(res.src) && res.src.includes("marker=5.300000,-4.000000") && fenetres.length === 0,
+      `${pg} : carte affichée dans l'application, aucune autre page ouverte`);
+    check(res.sandbox.includes("allow-scripts") && !/allow-popups|allow-top-navigation/.test(res.sandbox) && res.titre,
+      `${pg} : la carte ne peut ni ouvrir de fenêtre ni quitter l'application, et porte un titre`);
+    check(o.errs.length === 0, `${pg} : carte sans erreur JavaScript`);
+    await o.ctx.close();
+  }
+
   await browser.close(); srv.close();
   console.log(`\n${ok} réussis, ${ko} échoués`);
   process.exit(ko ? 1 : 0);

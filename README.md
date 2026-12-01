@@ -99,7 +99,8 @@ node tests/echeance.js .
 ```
 
 - `audit-pages.js` : chaque page sur un écran de téléphone (360 px), en français et en anglais. Échoue
-  en cas d'erreur JavaScript, de débordement, d'image absente ou de lien interne mort.
+  en cas d'erreur JavaScript, de débordement, d'image absente, de lien interne mort ou de lien vers un
+  site extérieur autre que ceux de Pi (règles d'inscription Mainnet : pas de renvoi vers l'extérieur).
 - `accessibilite.js` : normes WCAG 2.2, niveaux A et AA (axe-core), plus le contraste de chaque texte
   mesuré sur le rendu réel (fonds en dégradé compris) ; téléphone et ordinateur, FR et EN.
 - `clavier.js` : onglets, FAQ et ajout de documents utilisables au clavier, états annoncés aux lecteurs

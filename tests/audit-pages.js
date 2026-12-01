@@ -4,7 +4,9 @@
 //   - une erreur JavaScript apparaît (hors appels réseau bloqués volontairement) ;
 //   - la page déborde horizontalement ;
 //   - une image ne se charge pas ;
-//   - un lien interne mène vers une page inexistante.
+//   - un lien interne mène vers une page inexistante ;
+//   - un lien mène vers un site extérieur autre que ceux de Pi (règles d'inscription Mainnet de Pi :
+//     pas de renvoi vers des sites extérieurs).
 // Usage : node tests/audit-pages.js [dossier]   (Playwright requis : npm install --no-save playwright)
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path"), http = require("http");
@@ -23,6 +25,7 @@ const srv = http.createServer((req, res) => {
 }).listen(PORT);
 
 const PI_STUB = `window.Pi = { init(){}, authenticate(){ return Promise.reject(new Error("stub")) }, createPayment(){}, openShareDialog(){}, nativeFeaturesList(){ return Promise.resolve([]) } };`;
+const SITES_PI = new Set(["socialchain.app", "minepi.com"]); // sites officiels de Pi, seuls liens extérieurs admis
 const NETWORK_NOISE = /Failed to fetch|NetworkError|net::|ERR_|Failed to load resource/;
 
 (async () => {
@@ -65,7 +68,11 @@ const NETWORK_NOISE = /Failed to fetch|NetworkError|net::|ERR_|Failed to load re
     if (!href || /^(#|javascript:|mailto:|pi:|tel:)/.test(href) || href.includes("${")) continue;
     let u;
     if (href.startsWith("https://hilaila.github.io")) u = href.replace("https://hilaila.github.io", "");
-    else if (/^https?:/.test(href)) continue;
+    else if (/^https?:/.test(href)) {
+      let hote = ""; try { hote = new URL(href).hostname; } catch (e) {}
+      if (!SITES_PI.has(hote)) problems.push(`lien extérieur (règles Pi) : ${from} -> ${href}`);
+      continue;
+    }
     else u = path.posix.join("/", path.posix.dirname(from), href);
     u = u.split("#")[0].split("?")[0];
     if (u.endsWith("/")) u += "index.html";

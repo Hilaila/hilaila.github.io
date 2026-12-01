@@ -28,6 +28,10 @@ TAGS = {
 
 # (date ISO, date FR, date EN, [(tag, texte FR, texte EN), …]) — du plus récent au plus ancien
 ENTRIES = [
+  ("2026-12-01", "1er décembre 2026", "1 December 2026", [
+    ("app", "Conformité aux règles d'inscription de Pi : la valeur estimée d'un actif ne s'exprime plus qu'en Pi, sur toutes les pages (plus de USD, XOF ni EUR). La carte de localisation s'affiche désormais dans l'application, sans ouvrir de site extérieur. Les liens vers des sites extérieurs (explorateur Stellar, historique du code) sont remplacés par des références à copier. La politique de confidentialité mentionne OpenStreetMap, qui affiche la carte.",
+            "Compliance with Pi's listing rules: an asset's estimated value is now expressed in Pi only, on every page (no more USD, XOF or EUR). The location map now opens inside the app, without leaving for an external site. Links to external sites (Stellar explorer, code history) are replaced by references to copy. The privacy policy now lists OpenStreetMap, which draws the map."),
+  ]),
   ("2026-11-04", "4 novembre 2026", "4 November 2026", [
     ("app", "Échéance d'immatriculation (Côte d'Ivoire) : pour un terrain avec certificat foncier, l'application calcule la date limite pour demander l'immatriculation, 10 ans après la signature du certificat ou le 13 juin 2033 pour un certificat plus ancien (décret n°2023-238, article 43). Elle signale aussi la date du 13 juin 2033 pour faire constater des droits coutumiers (décret n°2023-378). L'échéance s'affiche dans le formulaire, le récapitulatif et Mon espace. Calcul indicatif, à vérifier auprès de l'AFOR ou d'un juriste.",
             "Registration deadline (Côte d'Ivoire): for land with a land certificate, the app works out the deadline to request registration, 10 years after the certificate was signed or 13 June 2033 for an older certificate (Decree No. 2023-238, article 43). It also flags 13 June 2033 as the date to have customary rights recorded (Decree No. 2023-378). The deadline appears in the form, the summary and My space. Indicative calculation, to be checked with AFOR or a lawyer."),
@@ -237,7 +241,6 @@ page = f'''<!DOCTYPE html>
       <div class="cta" style="justify-content:flex-start">
         <a class="btn btn-gold" href="mailto:iyhalob2015outlookfr@gmail.com?subject=GeoTerraChain%20QFS%20%E2%80%94%20Probl%C3%A8me">{ic("mail")}{T("Écrire au support", "Email support")}</a>
         <a class="btn" href="guide-aide-geoterrachain-qfs.html">{ic("book")}{T("Guide &amp; Aide", "Guide &amp; Help")}</a>
-        <a class="btn" href="https://github.com/Hilaila/hilaila.github.io/commits/main" target="_blank" rel="noopener">{ic("code")}{T("Historique du code", "Code history")}</a>
       </div>
     </div>
     <p class="note">{T("Projet indépendant · Phase pilote. GeoTerraChain QFS ne vous demandera jamais votre phrase secrète de 24 mots.",
