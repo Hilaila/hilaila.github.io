@@ -124,5 +124,5 @@ mises en ligne.
 
 ## Assistance
 
-Contact : iyhalob2015outlookfr@gmail.com — voir aussi `guide-aide-geoterrachain-qfs.html` et
+Contact : info.geoterrachain.qfs.ci@gmail.com — voir aussi `guide-aide-geoterrachain-qfs.html` et
 `mises-a-jour.html`.

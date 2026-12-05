@@ -2,7 +2,7 @@
 TITLE = "GeoTerraChain QFS — Land Tokenization"
 
 EXACT = {
- "PI NETWORK · PILOTE": "PI NETWORK · PILOT",
+ "PHASE PILOTE": "PILOT PHASE",
  # En-tête, héros, étapes
  "GeoTerraChain QFS — Tokenisation Foncière": "GeoTerraChain QFS — Land Tokenization",
  "← Accueil": "← Home", "Pourquoi ?": "Why?", "Guide": "Guide", "Mon espace": "My space",

@@ -2,7 +2,7 @@
 window.GTC_EN = {
   title: "GeoTerraChain QFS — Land Tokenization",
   exact: {
- "PI NETWORK · PILOTE": "PI NETWORK · PILOT",
+ "PHASE PILOTE": "PILOT PHASE",
  "GeoTerraChain QFS — Tokenisation Foncière": "GeoTerraChain QFS — Land Tokenization",
  "← Accueil": "← Home",
  "Pourquoi ?": "Why?",

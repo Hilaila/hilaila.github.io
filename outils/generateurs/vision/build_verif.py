@@ -67,10 +67,10 @@ CSS = r"""
   ul.st { list-style:none; display:grid; gap:8px; }
   ul.st li { display:flex; gap:10px; align-items:flex-start; padding:11px 12px; border-radius:14px; font-size:14px; }
   ul.st li.ok { border:1px solid rgba(61,220,151,.35); background:rgba(61,220,151,.07); }
-  ul.st li.wait { border:1px solid rgba(168,139,255,.35); background:rgba(123,92,214,.08); }
+  ul.st li.wait { border:1px solid rgba(124,196,255,.35); background:rgba(58,123,213,.08); }
   ul.st .si { width:24px; height:24px; border-radius:50%; border:0; }
   ul.st li.ok .si { color:var(--green); background:rgba(61,220,151,.15); }
-  ul.st li.wait .si { color:var(--violet-2); background:rgba(123,92,214,.18); }
+  ul.st li.wait .si { color:var(--violet-2); background:rgba(58,123,213,.18); }
   ul.st .si svg { width:14px; height:14px; }
   .chainv { display:grid; gap:0; justify-items:center; text-align:center; }
   .cn { position:relative; display:flex; flex-direction:column; align-items:center; gap:6px; padding-bottom:18px; }

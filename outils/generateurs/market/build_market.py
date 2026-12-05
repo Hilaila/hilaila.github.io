@@ -71,7 +71,7 @@ def B(fr, en): return {"fr": fr, "en": en}
 
 CATS = [
   {"id": "rani", "name": B("Raniculture", "Frog farming"), "ic": "frog", "a": "#3DDC97", "b": "#0B4434", "star": True},
-  {"id": "myci", "name": B("Myciculture", "Mushroom farming"), "ic": "mushroom", "a": "#A88BFF", "b": "#2E1F63", "star": True},
+  {"id": "myci", "name": B("Myciculture", "Mushroom farming"), "ic": "mushroom", "a": "#7CC4FF", "b": "#2E1F63", "star": True},
   {"id": "cereales", "name": B("Céréales", "Cereals"), "ic": "grain", "a": "#E8C872", "b": "#5E460C"},
   {"id": "tubercules", "name": B("Tubercules & légumes", "Roots & vegetables"), "ic": "tuber", "a": "#D49A5A", "b": "#45290F"},
   {"id": "fruits", "name": B("Fruits & noix", "Fruits & nuts"), "ic": "banana", "a": "#F2A541", "b": "#633006"},
@@ -153,8 +153,8 @@ MARKET_CSS = r"""
   .fnode .hx { width:44px; height:44px; display:grid; place-items:center; clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background:linear-gradient(135deg, #FFF3C4, var(--gold-2) 50%, var(--gold-3)); color:#000008; }
   .fnode .hx svg { width:20px; height:20px; }
   .fnode:nth-child(2) .hx { animation:glow 2.4s ease-in-out infinite; }
-  .demo { display:flex; gap:12px; align-items:flex-start; margin-top:14px; padding:14px 16px; border:1px dashed rgba(168,139,255,.55); border-radius:18px; background:rgba(123,92,214,.09); font-size:13.5px; color:#DDD5C3; }
-  .demo .ic { color:var(--violet-2); background:rgba(123,92,214,.15); border-color:rgba(168,139,255,.4); }
+  .demo { display:flex; gap:12px; align-items:flex-start; margin-top:14px; padding:14px 16px; border:1px dashed rgba(124,196,255,.55); border-radius:18px; background:rgba(58,123,213,.09); font-size:13.5px; color:#DDD5C3; }
+  .demo .ic { color:var(--violet-2); background:rgba(58,123,213,.15); border-color:rgba(124,196,255,.4); }
   .demo b { color:var(--violet-2); }
 
   /* Filières phares */
@@ -251,7 +251,7 @@ MARKET_CSS = r"""
   .jr code { font:500 11.5px 'JetBrains Mono', monospace; color:var(--green); overflow-wrap:anywhere; }
   .jr em { font-style:normal; font-size:10.5px; letter-spacing:.06em; color:var(--violet-2); }
   .jempty { font-size:13.5px; color:var(--muted); text-align:center; padding:6px 0; }
-  .steps .tag.plan { color:var(--violet-2); border-color:rgba(168,139,255,.4); background:rgba(123,92,214,.10); }
+  .steps .tag.plan { color:var(--violet-2); border-color:rgba(124,196,255,.4); background:rgba(58,123,213,.10); }
 
   /* Panier (tiroir) */
   .overlay { position:fixed; inset:0; z-index:40; background:rgba(0,0,8,.7); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); opacity:0; pointer-events:none; transition:opacity .25s; }
@@ -313,7 +313,7 @@ MARKET_CSS = r"""
   .tl span { display:block; font-size:12.5px; color:var(--muted); line-height:1.4; }
   .tl em { font-style:normal; font:700 9.5px 'JetBrains Mono', monospace; letter-spacing:.08em; text-transform:uppercase; padding:3px 7px; border-radius:999px; white-space:nowrap; }
   .st-ex { color:var(--gold-2); border:1px solid var(--line); background:rgba(232,200,114,.08); }
-  .st-plan { color:var(--violet-2); border:1px solid rgba(168,139,255,.4); background:rgba(123,92,214,.10); }
+  .st-plan { color:var(--violet-2); border:1px solid rgba(124,196,255,.4); background:rgba(58,123,213,.10); }
   .olist { list-style:none; margin-top:12px; border:1px solid var(--line); border-radius:16px; padding:2px 14px; background:rgba(0,0,8,.4); }
   .olist li { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid rgba(201,168,76,.12); font-size:13.5px; }
   .olist li:last-child { border-bottom:0; }
@@ -337,7 +337,7 @@ MARKET_CSS = r"""
     .mwrap.on .qr-label { position:fixed; left:0; right:0; top:0; margin:0 auto; width:62mm; padding:4mm; box-shadow:none; border:0.3mm solid #000; }
     .mwrap, .modal { background:none !important; box-shadow:none !important; border:0 !important; animation:none !important; backdrop-filter:none !important; }
   }
-  .okbadge { display:inline-flex; align-items:center; gap:8px; margin-bottom:10px; font:700 10.5px 'JetBrains Mono', monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--violet-2); border:1px solid rgba(168,139,255,.45); background:rgba(123,92,214,.12); border-radius:999px; padding:5px 10px; }
+  .okbadge { display:inline-flex; align-items:center; gap:8px; margin-bottom:10px; font:700 10.5px 'JetBrains Mono', monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--violet-2); border:1px solid rgba(124,196,255,.45); background:rgba(58,123,213,.12); border-radius:999px; padding:5px 10px; }
 
   /* Bouton panier flottant + notification */
   .fab { position:fixed; right:14px; bottom:16px; z-index:30; width:56px; height:56px; display:grid; place-items:center; border:0; border-radius:50%; color:#000008; background:linear-gradient(135deg, #FFF3C4, var(--gold-2) 55%, var(--gold)); box-shadow:0 0 24px rgba(201,168,76,.5), 0 10px 24px rgba(0,0,0,.4); cursor:pointer; }
@@ -384,7 +384,7 @@ flags_html = flag_card("rani", "Raniculture", "Frog farming",
     "Frog rearing in ponds: hatcheries, grow-out, processing and cold chain.", "rgba(61,220,151,.20)") + \
   flag_card("myci", "Myciculture (fongiculture)", "Mushroom farming (fungiculture)",
     "Champignons comestibles, dont la volvaire (Volvariella volvacea), champignon local africain cultivé sur paille.",
-    "Edible mushrooms, including the paddy-straw mushroom (Volvariella volvacea), a local African species grown on straw.", "rgba(168,139,255,.22)")
+    "Edible mushrooms, including the paddy-straw mushroom (Volvariella volvacea), a local African species grown on straw.", "rgba(124,196,255,.22)")
 
 road = [
   ("user", "Producteur vérifié", "Verified producer",

@@ -28,6 +28,10 @@ TAGS = {
 
 # (date ISO, date FR, date EN, [(tag, texte FR, texte EN), …]) — du plus récent au plus ancien
 ENTRIES = [
+  ("2026-12-05", "5 décembre 2026", "5 December 2026", [
+    ("app", "Règles de marque de Pi : les pastilles « Pi Network · Pilote » deviennent « Projet indépendant · Phase pilote » et « Phase pilote », et la couleur d'accent violette est remplacée par un bleu, pour ne pas reprendre la palette de Pi Network. L'adresse de contact affichée devient l'adresse officielle du projet.",
+            "Pi trademark rules: the “Pi Network · Pilot” labels become “Independent project · Pilot phase” and “Pilot phase”, and the violet accent colour is replaced by a blue, so as not to reuse Pi Network's palette. The contact address shown is now the project's official address."),
+  ]),
   ("2026-12-01", "1er décembre 2026", "1 December 2026", [
     ("app", "Conformité aux règles d'inscription de Pi : la valeur estimée d'un actif ne s'exprime plus qu'en Pi, sur toutes les pages (plus de USD, XOF ni EUR). La carte de localisation s'affiche désormais dans l'application, sans ouvrir de site extérieur. Les liens vers des sites extérieurs (explorateur Stellar, historique du code) sont remplacés par des références à copier. La politique de confidentialité mentionne OpenStreetMap, qui affiche la carte.",
             "Compliance with Pi's listing rules: an asset's estimated value is now expressed in Pi only, on every page (no more USD, XOF or EUR). The location map now opens inside the app, without leaving for an external site. Links to external sites (Stellar explorer, code history) are replaced by references to copy. The privacy policy now lists OpenStreetMap, which draws the map."),
@@ -146,7 +150,7 @@ CSS = """
   .tg { justify-self:start; font:700 10px 'JetBrains Mono', monospace; letter-spacing:.12em; text-transform:uppercase; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--gold-2); }
   .t-secu { color:#FFB4B4; border-color:rgba(255,141,141,.45); }
   .t-fiab { color:#9FF0C8; border-color:rgba(61,220,151,.45); }
-  .t-gouv { color:var(--violet-2); border-color:rgba(168,139,255,.45); }
+  .t-gouv { color:var(--violet-2); border-color:rgba(124,196,255,.45); }
   .t-market { color:#9FF0C8; border-color:rgba(61,220,151,.35); }
   .t-infra { color:#BFD4FF; border-color:rgba(120,160,255,.45); }
   ol.how { list-style:none; counter-reset:h; display:grid; gap:8px; }
@@ -239,7 +243,7 @@ page = f'''<!DOCTYPE html>
       <p>{T("Un souci dans l'application ? Écrivez-nous en décrivant ce qui se passe, sur quelle page, et depuis quand. Ne communiquez jamais votre phrase secrète de 24 mots.",
             "A problem in the app? Write to us describing what happens, on which page and since when. Never share your 24-word secret phrase.")}</p>
       <div class="cta" style="justify-content:flex-start">
-        <a class="btn btn-gold" href="mailto:iyhalob2015outlookfr@gmail.com?subject=GeoTerraChain%20QFS%20%E2%80%94%20Probl%C3%A8me">{ic("mail")}{T("Écrire au support", "Email support")}</a>
+        <a class="btn btn-gold" href="mailto:info.geoterrachain.qfs.ci@gmail.com?subject=GeoTerraChain%20QFS%20%E2%80%94%20Probl%C3%A8me">{ic("mail")}{T("Écrire au support", "Email support")}</a>
         <a class="btn" href="guide-aide-geoterrachain-qfs.html">{ic("book")}{T("Guide &amp; Aide", "Guide &amp; Help")}</a>
       </div>
     </div>

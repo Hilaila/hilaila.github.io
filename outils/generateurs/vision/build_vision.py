@@ -201,7 +201,7 @@ page = f'''<!DOCTYPE html>
   :root {{
     --bg:#000008; --gold:#C9A84C; --gold-2:#E8C872; --gold-3:#8B6914;
     --text:#E8E2D4; --muted:#9A9384; --line:rgba(201,168,76,.18);
-    --glass:rgba(255,255,255,.035); --green:#3DDC97; --violet:#7B5CD6; --violet-2:#A88BFF; --red:#FF8D8D;
+    --glass:rgba(255,255,255,.035); --green:#3DDC97; --violet:#3A7BD5; --violet-2:#7CC4FF; --red:#FF8D8D;
     --shine:linear-gradient(100deg, #A87A14 0%, #F6D978 28%, #FFF5CF 42%, #E2B33A 58%, #B8871A 100%);
   }}
   [data-lang="fr"] .en, [data-lang="en"] .fr {{ display:none !important; }}
@@ -211,7 +211,7 @@ page = f'''<!DOCTYPE html>
     background:var(--bg); color:var(--text); font-family:'Space Grotesk', system-ui, sans-serif; line-height:1.6; font-size:15px; min-height:100vh; overflow-x:hidden;
     background-image:
       radial-gradient(ellipse 60% 40% at 15% 0%, rgba(201,168,76,.14), transparent 70%),
-      radial-gradient(ellipse 50% 35% at 100% 25%, rgba(123,92,214,.16), transparent 70%),
+      radial-gradient(ellipse 50% 35% at 100% 25%, rgba(58,123,213,.16), transparent 70%),
       radial-gradient(ellipse 60% 40% at 0% 100%, rgba(201,168,76,.08), transparent 70%);
     background-attachment:fixed;
   }}
@@ -230,7 +230,7 @@ page = f'''<!DOCTYPE html>
   .brand img {{ width:40px; height:40px; border-radius:50%; object-fit:cover; border:1.5px solid var(--gold); box-shadow:0 0 18px rgba(201,168,76,.25); flex-shrink:0; }}
   .brand b {{ display:block; font-family:'Playfair Display', Georgia, serif; font-size:17px; color:var(--gold-2); font-weight:700; line-height:1.15; white-space:nowrap; }}
   .brand small {{ display:block; font-size:10px; letter-spacing:.2em; color:var(--muted); text-transform:uppercase; }}
-  .badge {{ flex-shrink:0; font:700 10px 'JetBrains Mono', monospace; letter-spacing:.12em; color:var(--violet-2); border:1px solid rgba(168,139,255,.45); background:rgba(123,92,214,.12); border-radius:999px; padding:5px 10px; }}
+  .badge {{ flex-shrink:0; font:700 10px 'JetBrains Mono', monospace; letter-spacing:.12em; color:var(--violet-2); border:1px solid rgba(124,196,255,.45); background:rgba(58,123,213,.12); border-radius:999px; padding:5px 10px; }}
   .sub {{ display:flex; align-items:center; gap:8px; padding:2px 16px 10px; max-width:1040px; margin:0 auto; }}
   .lang {{ display:flex; align-items:center; flex-shrink:0; gap:2px; padding:3px; border:1.5px solid var(--gold-2); border-radius:999px; background:rgba(232,200,114,.10); box-shadow:0 0 14px rgba(232,200,114,.35); }}
   .lang .globe {{ display:grid; place-items:center; width:24px; color:var(--gold-2); padding-left:3px; }}
@@ -251,7 +251,7 @@ page = f'''<!DOCTYPE html>
   main {{ max-width:1040px; margin:0 auto; padding:18px 16px 0; }}
 
   /* ---------- Héros ---------- */
-  .hero {{ position:relative; overflow:hidden; padding:26px 20px 24px; border:1px solid var(--line); border-radius:28px; background:linear-gradient(135deg, rgba(201,168,76,.13), rgba(123,92,214,.09) 60%, rgba(255,255,255,.02)); text-align:center; }}
+  .hero {{ position:relative; overflow:hidden; padding:26px 20px 24px; border:1px solid var(--line); border-radius:28px; background:linear-gradient(135deg, rgba(201,168,76,.13), rgba(58,123,213,.09) 60%, rgba(255,255,255,.02)); text-align:center; }}
   .hero::after {{ content:""; position:absolute; width:300px; height:300px; right:-130px; top:-140px; border-radius:50%; background:radial-gradient(circle, rgba(232,200,114,.22), transparent 65%); pointer-events:none; }}
   .emblem {{ position:relative; width:min(230px, 64vw); aspect-ratio:1; margin:2px auto 10px; }}
   .emblem svg {{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }}
@@ -281,7 +281,7 @@ page = f'''<!DOCTYPE html>
   /* ---------- Sections ---------- */
   section.block {{ margin-top:30px; }}
   .sh {{ display:flex; align-items:flex-start; gap:12px; margin-bottom:14px; }}
-  .sh-ic {{ flex-shrink:0; width:44px; height:44px; display:grid; place-items:center; border-radius:14px; color:var(--gold-2); background:linear-gradient(135deg, rgba(232,200,114,.18), rgba(123,92,214,.12)); border:1px solid rgba(232,200,114,.35); box-shadow:0 0 18px rgba(201,168,76,.18); }}
+  .sh-ic {{ flex-shrink:0; width:44px; height:44px; display:grid; place-items:center; border-radius:14px; color:var(--gold-2); background:linear-gradient(135deg, rgba(232,200,114,.18), rgba(58,123,213,.12)); border:1px solid rgba(232,200,114,.35); box-shadow:0 0 18px rgba(201,168,76,.18); }}
   .sh-ic svg {{ width:22px; height:22px; }}
   .sh small {{ display:block; font-size:11px; letter-spacing:.18em; color:var(--muted); }}
   .sh h2 {{ font-family:'Playfair Display', Georgia, serif; font-size:clamp(23px, 6.4vw, 32px); line-height:1.15; color:var(--text); }}
@@ -307,10 +307,10 @@ page = f'''<!DOCTYPE html>
   ul.checks li {{ display:flex; gap:10px; align-items:flex-start; font-size:14px; }}
   ul.checks li i {{ flex-shrink:0; width:20px; height:20px; border-radius:50%; display:grid; place-items:center; margin-top:1px; font-style:normal; font-size:12px; font-weight:700; }}
   ul.checks.ok li i {{ background:rgba(61,220,151,.14); color:var(--green); border:1px solid rgba(61,220,151,.4); }}
-  ul.checks.goal li i {{ background:rgba(168,139,255,.12); color:var(--violet-2); border:1px solid rgba(168,139,255,.4); }}
+  ul.checks.goal li i {{ background:rgba(124,196,255,.12); color:var(--violet-2); border:1px solid rgba(124,196,255,.4); }}
   .pill-h {{ display:inline-flex; align-items:center; gap:6px; margin-bottom:12px; font:600 11px 'JetBrains Mono', monospace; letter-spacing:.14em; text-transform:uppercase; padding:5px 10px; border-radius:999px; }}
   .pill-h.ok {{ color:var(--green); border:1px solid rgba(61,220,151,.35); background:rgba(61,220,151,.08); }}
-  .pill-h.goal {{ color:var(--violet-2); border:1px solid rgba(168,139,255,.35); background:rgba(123,92,214,.10); }}
+  .pill-h.goal {{ color:var(--violet-2); border:1px solid rgba(124,196,255,.35); background:rgba(58,123,213,.10); }}
 
   /* Actifs */
   .sector {{ display:flex; align-items:center; gap:10px; margin:4px 0 10px; }}
@@ -337,7 +337,7 @@ page = f'''<!DOCTYPE html>
   .step {{ position:relative; }}
   .step .node {{ position:absolute; left:-46px; top:14px; width:36px; height:36px; display:grid; place-items:center; clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background:linear-gradient(135deg, #FFF3C4, var(--gold-2) 50%, var(--gold-3)); }}
   .step .node span {{ font-weight:700; font-size:14px; color:#000008; }}
-  .step.hot .card {{ border-color:rgba(232,200,114,.55); background:linear-gradient(160deg, rgba(232,200,114,.14), rgba(123,92,214,.08)); box-shadow:0 0 30px rgba(201,168,76,.18); }}
+  .step.hot .card {{ border-color:rgba(232,200,114,.55); background:linear-gradient(160deg, rgba(232,200,114,.14), rgba(58,123,213,.08)); box-shadow:0 0 30px rgba(201,168,76,.18); }}
   .step.hot .node {{ box-shadow:0 0 0 4px rgba(232,200,114,.2); animation:glow 2.4s ease-in-out infinite; }}
   @keyframes glow {{ 50% {{ filter:drop-shadow(0 0 10px rgba(232,200,114,.9)); }} }}
   .step-h {{ display:flex; align-items:center; gap:10px; margin-bottom:6px; }}
@@ -350,7 +350,7 @@ page = f'''<!DOCTYPE html>
   .layer {{ position:relative; padding:16px; border-radius:18px; border:1px solid var(--line); background:linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.012)); }}
   .layer::before {{ content:""; position:absolute; left:16px; right:16px; bottom:-11px; height:10px; border-radius:0 0 14px 14px; border:1px solid var(--line); border-top:0; background:rgba(201,168,76,.04); }}
   .layer.l3::before {{ display:none; }}
-  .layer.l1 {{ border-color:rgba(168,139,255,.38); }}
+  .layer.l1 {{ border-color:rgba(124,196,255,.38); }}
   .layer.l3 {{ border-color:rgba(232,200,114,.5); background:linear-gradient(160deg, rgba(232,200,114,.12), rgba(255,255,255,.015)); }}
   .layer-h {{ display:flex; align-items:center; gap:10px; }}
   .layer-h h3 {{ flex:1; }}
@@ -388,7 +388,7 @@ page = f'''<!DOCTYPE html>
   .goals {{ list-style:none; display:grid; gap:8px; counter-reset:g; }}
   .goals li {{ counter-increment:g; display:flex; gap:12px; align-items:center; padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:rgba(0,0,8,.4); font-size:14.5px; }}
   .goals li::before {{ content:counter(g, decimal-leading-zero); font:700 12px 'JetBrains Mono', monospace; color:#000008; background:linear-gradient(135deg, #FFF3C4, var(--gold-2)); border-radius:8px; padding:4px 7px; }}
-  .quote {{ margin-top:14px; text-align:center; padding:26px 20px; border-color:rgba(232,200,114,.4); background:linear-gradient(135deg, rgba(232,200,114,.12), rgba(123,92,214,.10)); }}
+  .quote {{ margin-top:14px; text-align:center; padding:26px 20px; border-color:rgba(232,200,114,.4); background:linear-gradient(135deg, rgba(232,200,114,.12), rgba(58,123,213,.10)); }}
   .quote p {{ font-family:'Playfair Display', Georgia, serif; font-size:clamp(19px, 5.4vw, 26px); line-height:1.35; }}
   .quote small {{ display:block; margin-top:12px; font:500 11px 'JetBrains Mono', monospace; letter-spacing:.2em; color:var(--gold-2); }}
   .concl {{ font-size:14.5px; color:#D5CDBB; }}
@@ -439,7 +439,7 @@ page = f'''<!DOCTYPE html>
     <div class="emblem" aria-hidden="true">
       <svg viewBox="0 0 200 200">
         <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".5" stop-color="#E8C872"/><stop offset="1" stop-color="#8B6914"/></linearGradient></defs>
-        <g class="ring2"><circle cx="100" cy="100" r="97" fill="none" stroke="rgba(168,139,255,.35)" stroke-width="1" stroke-dasharray="2 7"/></g>
+        <g class="ring2"><circle cx="100" cy="100" r="97" fill="none" stroke="rgba(124,196,255,.35)" stroke-width="1" stroke-dasharray="2 7"/></g>
         <g class="ring">
           <polygon points="100,10 178,55 178,145 100,190 22,145 22,55" fill="none" stroke="url(#g)" stroke-width="2" stroke-linejoin="round"/>
           <circle cx="100" cy="10" r="4.5" fill="#E8C872"/><circle cx="178" cy="55" r="4.5" fill="#E8C872"/><circle cx="178" cy="145" r="4.5" fill="#E8C872"/>

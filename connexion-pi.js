@@ -100,7 +100,7 @@
 
   var CSS =
     "#gtc-cx{position:fixed;inset:0;z-index:2147482000;display:none;flex-direction:column;align-items:center;" +
-    "background:radial-gradient(circle at 50% 42%,rgba(123,92,214,.20),transparent 58%),radial-gradient(circle at 50% 100%,rgba(232,200,114,.10),transparent 50%),#000008;" +
+    "background:radial-gradient(circle at 50% 42%,rgba(58,123,213,.20),transparent 58%),radial-gradient(circle at 50% 100%,rgba(232,200,114,.10),transparent 50%),#000008;" +
     "color:#F3EEDF;font:500 15px/1.5 'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;padding:max(14px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));overflow:auto}" +
     "#gtc-cx.on{display:flex}" +
     "#gtc-cx .cx-top{width:100%;max-width:520px;display:flex;align-items:center;justify-content:space-between;min-height:48px}" +
@@ -129,9 +129,9 @@
 
   /* ---------- Sphère de points ---------- */
   var PAL = {
-    idle: ["#E8C872", "#C9A84C", "#FFF3C4", "#E8C872", "#A88BFF"],
-    pi: ["#E8C872", "#A88BFF", "#FFF3C4", "#7B5CD6"],
-    verif: ["#3DDC97", "#E8C872", "#A88BFF", "#B9F5D8"],
+    idle: ["#E8C872", "#C9A84C", "#FFF3C4", "#E8C872", "#7CC4FF"],
+    pi: ["#E8C872", "#7CC4FF", "#FFF3C4", "#3A7BD5"],
+    verif: ["#3DDC97", "#E8C872", "#7CC4FF", "#B9F5D8"],
     ok: ["#E8C872", "#FFF3C4", "#3DDC97"],
     fail: ["#8A8373", "#C9A84C", "#5C574C"]
   };

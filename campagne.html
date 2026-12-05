@@ -108,7 +108,7 @@
   :root {
     --bg:#000008; --gold:#C9A84C; --gold-2:#E8C872; --gold-3:#8B6914;
     --text:#E8E2D4; --muted:#9A9384; --line:rgba(201,168,76,.18);
-    --glass:rgba(255,255,255,.035); --green:#3DDC97; --violet:#7B5CD6; --violet-2:#A88BFF; --red:#FF8D8D;
+    --glass:rgba(255,255,255,.035); --green:#3DDC97; --violet:#3A7BD5; --violet-2:#7CC4FF; --red:#FF8D8D;
   }
   * { box-sizing:border-box; margin:0; padding:0; }
   html { -webkit-text-size-adjust:100%; }
@@ -116,7 +116,7 @@
     background:var(--bg); color:var(--text); font-family:'Space Grotesk', system-ui, sans-serif; line-height:1.6; font-size:15px; min-height:100vh;
     background-image:
       radial-gradient(ellipse 60% 40% at 15% 0%, rgba(201,168,76,.14), transparent 70%),
-      radial-gradient(ellipse 50% 35% at 100% 25%, rgba(123,92,214,.16), transparent 70%),
+      radial-gradient(ellipse 50% 35% at 100% 25%, rgba(58,123,213,.16), transparent 70%),
       radial-gradient(ellipse 60% 40% at 0% 100%, rgba(201,168,76,.08), transparent 70%);
     background-attachment:fixed;
   }
@@ -147,7 +147,7 @@
   @keyframes defile { from { transform:translateX(0); } to { transform:translateX(-50%); } }
 
   main { max-width:1000px; margin:0 auto; padding:18px 16px 0; }
-  .hero { position:relative; overflow:hidden; padding:24px 20px; border:1px solid var(--line); border-radius:24px; background:linear-gradient(135deg, rgba(201,168,76,.12), rgba(123,92,214,.08) 60%, rgba(255,255,255,.02)); margin-bottom:16px; }
+  .hero { position:relative; overflow:hidden; padding:24px 20px; border:1px solid var(--line); border-radius:24px; background:linear-gradient(135deg, rgba(201,168,76,.12), rgba(58,123,213,.08) 60%, rgba(255,255,255,.02)); margin-bottom:16px; }
   .hero::after { content:""; position:absolute; width:260px; height:260px; right:-110px; top:-120px; border-radius:50%; background:radial-gradient(circle, rgba(232,200,114,.22), transparent 65%); }
   .eyebrow { display:inline-flex; align-items:center; gap:8px; font:500 11px 'JetBrains Mono', monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-2); border:1px solid var(--line); border-radius:999px; padding:6px 12px; background:rgba(0,0,8,.4); }
   .eyebrow i { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green); animation:pulse 1.8s ease-in-out infinite; }
