@@ -114,8 +114,8 @@ faq = [
    "Non. En phase pilote, aucun jeton n'est émis depuis l'adresse principale. Le jeton GTCπ de test n'est émis que dans l'environnement de test, pour tester le parcours : il ne s'échange pas et ne représente aucun droit sur l'actif. À terme, le GTCπ est prévu sur la blockchain Pi.",
    "No. During the pilot phase, no token is issued from the main address. The GTCπ test token is only issued in the test environment, to test the journey: it cannot be traded and grants no right over the asset. In time, GTCπ is planned on the Pi blockchain."),
   ("Combien de π faut-il ?", "How much π do I need?",
-   "0,001 π, en Pi réels, pour le paiement pilote, plus les frais de réseau affichés par le Pi Wallet avant confirmation. Ces paiements sont en pause depuis le 28 octobre 2026, jusqu'à la validation de l'application par Pi Network.",
-   "0.001 π, in real Pi, for the pilot payment, plus the network fees shown by the Pi Wallet before you confirm. These payments have been paused since 28 October 2026, until Pi Network approves the app."),
+   "0,001 π, en Pi réels, pour le paiement pilote, plus les frais de réseau affichés par le Pi Wallet avant confirmation. Ces paiements, suspendus du 28 octobre au 8 décembre 2026, sont de nouveau ouverts.",
+   "0.001 π, in real Pi, for the pilot payment, plus the network fees shown by the Pi Wallet before you confirm. These payments, suspended from 28 October to 8 December 2026, are open again."),
   ("Mes documents sont-ils envoyés ?", "Are my documents uploaded?",
    "Oui, juste après la soumission, dans un espace de stockage privé, avec leur empreinte SHA-256. Seuls les vérificateurs de la plateforme peuvent les ouvrir, par un lien valable 5 minutes. Si l'envoi est interrompu, appuyez sur « Réessayer l'envoi ».",
    "Yes, right after submission, to a private storage space, with their SHA-256 fingerprint. Only the platform's verifiers can open them, through a link valid for 5 minutes. If the upload is interrupted, tap “Retry upload”."),
@@ -309,8 +309,8 @@ page = f'''<!DOCTYPE html>
   <section class="block" id="paiement">
     {sec_head("02", "wallet", "Le paiement pilote", "The pilot payment", "Juste après la soumission, sous votre demande.", "Right after submission, under your request.")}
     <div class="glass" style="margin-bottom:12px"><p class="lead2" style="font-size:14.5px">{T(
-      "⏸ <b>Paiements en pause</b> depuis le 28 octobre 2026, jusqu'à la validation de l'application par Pi Network : aucun Pi ne peut être prélevé pour l'instant. Quand ils rouvriront, ce paiement se fera <b>en Pi réels</b> (réseau principal de Pi Network).",
-      "⏸ <b>Payments paused</b> since 28 October 2026, until Pi Network approves the app: no Pi can be taken for now. When they reopen, this payment will be made <b>in real Pi</b> (Pi Network main network).")}</p></div>
+      "▶ <b>Paiements rouverts</b> le 8 décembre 2026, après une pause commencée le 28 octobre 2026 : ce paiement se fait <b>en Pi réels</b> (réseau principal de Pi Network), uniquement en Pi, et seulement après votre confirmation dans le Pi Wallet.",
+      "▶ <b>Payments reopened</b> on 8 December 2026, after a pause that began on 28 October 2026: this payment is made <b>in real Pi</b> (Pi Network main network), in Pi only, and only after you confirm it in the Pi Wallet.")}</p></div>
     {pay_html()}
     <div class="glass" style="margin-top:12px"><p class="lead2" style="font-size:14.5px">{T(
       "L'écran se termine par : « <b>Votre dossier va maintenant être vérifié.</b> La tokenisation définitive n'aura lieu qu'après cette vérification. »",

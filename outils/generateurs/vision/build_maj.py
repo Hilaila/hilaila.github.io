@@ -28,6 +28,10 @@ TAGS = {
 
 # (date ISO, date FR, date EN, [(tag, texte FR, texte EN), …]) — du plus récent au plus ancien
 ENTRIES = [
+  ("2026-12-08", "8 décembre 2026", "8 December 2026", [
+    ("app", "Paiements Pi rouverts sur l'adresse principale (application Mainnet), à la demande de la fondatrice, après une pause commencée le 28 octobre 2026 : le paiement pilote de 0,001 π se fait en Pi réels, uniquement en Pi, après confirmation dans le Pi Wallet. Aucun jeton GTCπ n'est émis depuis cette adresse.",
+            "Pi payments reopened on the main address (Mainnet app), at the founder's request, after a pause that began on 28 October 2026: the 0.001 π pilot payment is made in real Pi, in Pi only, after confirmation in the Pi Wallet. No GTCπ token is issued from this address."),
+  ]),
   ("2026-12-05", "5 décembre 2026", "5 December 2026", [
     ("app", "Règles de marque de Pi : les pastilles « Pi Network · Pilote » deviennent « Projet indépendant · Phase pilote » et « Phase pilote », et la couleur d'accent violette est remplacée par un bleu, pour ne pas reprendre la palette de Pi Network. L'adresse de contact affichée devient l'adresse officielle du projet. Accueil : nouvelle présentation rédigée par la fondatrice (plateforme, mission, vision, statut « phase pilote »), et la mention « sous supervision réglementaire » retirée, faute d'autorisation délivrée à ce jour.",
             "Pi trademark rules: the “Pi Network · Pilot” labels become “Independent project · Pilot phase” and “Pilot phase”, and the violet accent colour is replaced by a blue, so as not to reuse Pi Network's palette. The contact address shown is now the project's official address. Home page: new introduction written by the founder (platform, mission, vision, “pilot phase” status), and the words “under regulatory oversight” removed, as no authorisation has been granted to date."),

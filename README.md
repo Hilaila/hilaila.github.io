@@ -54,12 +54,15 @@ Stellar Testnet). Projet indépendant — Côte d'Ivoire, zone UEMOA.
 - `clavier.js` (toutes les pages) : contour doré sur l'élément actif au clavier, onglets / FAQ / ajout de
   documents utilisables au clavier avec leur état annoncé, zones défilantes atteignables, champs en
   16 px sur téléphone (le zoom reste permis sans agrandissement automatique).
-- `pause-paiements.js` (Tokeniser, Investissement, ancienne page Tokenisation Testnet) : sur
-  `hilaila.github.io`, enregistrée chez Pi comme application **Mainnet** (vrais Pi), les paiements sont
-  en pause jusqu'à la validation de Pi : bandeau, boutons « Paiements en pause », aucun paiement ouvert.
-  Le serveur refuse aussi les paiements Mainnet tant que la variable Vercel `PAIEMENTS_MAINNET` ne vaut
-  pas `ouverts`. L'adresse de test (Testnet) n'est pas concernée ; `?pause-paiements=1` force la pause
-  pour un aperçu. Pour rouvrir : retirer `hilaila.github.io` de `ADRESSES_EN_PAUSE` et régler la variable.
+- `pause-paiements.js` (Tokeniser, Investissement, ancienne page Tokenisation Testnet) : interrupteur des
+  paiements sur `hilaila.github.io`, enregistrée chez Pi comme application **Mainnet** (vrais Pi).
+  Paiements en pause du 28 octobre au 8 décembre 2026, **rouverts le 8 décembre 2026** (paiement pilote
+  de 0,001 π, uniquement en Pi). Pour remettre en pause : ajouter `hilaila.github.io` à
+  `ADRESSES_EN_PAUSE` (bandeau, boutons « Paiements en pause », aucun paiement ouvert) et régler la
+  variable Vercel `PAIEMENTS_MAINNET = pause` (le serveur refuse alors les paiements Mainnet).
+  Indépendamment de la pause, aucun jeton GTCπ n'est émis depuis l'adresse principale
+  (`ADRESSES_PRINCIPALES`). L'adresse de test (Testnet) n'est pas concernée ; `?pause-paiements=1`
+  simule la pause pour un aperçu et les tests.
 - `navigation.js` (toutes les pages sauf l'ancienne Tokenisation Testnet) : bouton « ☰ Menu » placé à côté du
   lien « Accueil » de l'en-tête (ou à l'endroit marqué `data-gtc-menu-after` / `data-gtc-menu-before`), qui
   ouvre la liste de toutes les pages groupées, page actuelle signalée ; FR/EN, clavier, lecteurs d'écran.

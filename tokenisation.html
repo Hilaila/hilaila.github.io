@@ -2465,8 +2465,7 @@ const ADRESSE_PRINCIPALE = Boolean(window.GTCPaiements && GTCPaiements.adressePr
 const TEST_NOTE = ADRESSE_PRINCIPALE ? `
     <div class="test-note">
         ⚠️ <strong>Phase pilote — réseau principal de Pi Network.</strong>
-        Sur cette adresse, les paiements sont en pause et aucun jeton n'est émis.
-        Quand les paiements rouvriront, ce paiement pilote se fera en Pi réels, uniquement en Pi.
+        Sur cette adresse, le paiement pilote se fait en Pi réels, uniquement en Pi, et aucun jeton n'est émis.
     </div>
     ` : `
     <div class="test-note">
@@ -2730,7 +2729,7 @@ function resetPayButton() {
 }
 
 
-/* Paiements en pause sur l'adresse principale (application Mainnet) : voir pause-paiements.js */
+/* Interrupteur des paiements sur l'adresse principale (application Mainnet) : voir pause-paiements.js */
 function paiementsEnPause() { return Boolean(window.GTCPaiements && GTCPaiements.pause); }
 function libellePaiement() { return paiementsEnPause() ? GTCPaiements.bouton() : `π Payer ${PAYMENT_TEST_AMOUNT} π (pilote)`; }
 

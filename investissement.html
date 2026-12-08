@@ -196,7 +196,7 @@ select option { background: #111; color: white; }
     </header>
 
     <div class="pilot-banner">
-        <strong>⚠️ Phase pilote.</strong> Le fractionnement et l'investissement croisé sont en cours de test. Pendant cette phase, un paiement symbolique de 0,001 π est demandé, <strong>en Pi réels</strong> (réseau principal de Pi Network) ; ces paiements sont en pause depuis le 28 octobre 2026, jusqu'à la validation de l'application par Pi Network. Les unités attribuées n'ont ni valeur monétaire ni valeur juridique de propriété. Aucune offre d'investissement n'est ouverte au public tant que les autorisations nécessaires ne sont pas obtenues.
+        <strong>⚠️ Phase pilote.</strong> Le fractionnement et l'investissement croisé sont en cours de test. Pendant cette phase, un paiement symbolique de 0,001 π est demandé, <strong>en Pi réels</strong> (réseau principal de Pi Network) ; ces paiements, suspendus du 28 octobre au 8 décembre 2026, sont de nouveau ouverts. Les unités attribuées n'ont ni valeur monétaire ni valeur juridique de propriété. Aucune offre d'investissement n'est ouverte au public tant que les autorisations nécessaires ne sont pas obtenues.
     </div>
 
     <div style="text-align:center; margin-bottom:20px;">
@@ -553,7 +553,7 @@ function renderProjectCard(p) {
    INVESTISSEMENT
    ============================================================ */
 
-/* Paiements en pause sur l'adresse principale (application Mainnet) : voir pause-paiements.js */
+/* Interrupteur des paiements sur l'adresse principale (application Mainnet) : voir pause-paiements.js */
 function paiementsEnPause() { return Boolean(window.GTCPaiements && GTCPaiements.pause); }
 
 async function investInProject(projetId) {

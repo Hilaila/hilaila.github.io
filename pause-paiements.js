@@ -1,12 +1,17 @@
-/* GeoTerraChain QFS — paiements Pi en pause sur l'adresse principale
+/* GeoTerraChain QFS — interrupteur des paiements Pi sur l'adresse principale
    L'adresse https://hilaila.github.io est enregistrée chez Pi Network comme application
-   Mainnet : un paiement signé y prélèverait de vrais Pi. Tant que Pi n'a pas validé
-   l'application, les paiements y sont en pause :
+   Mainnet : un paiement signé y prélève de vrais Pi.
+   Historique : paiements en pause du 28 octobre au 8 décembre 2026 ; rouverts le
+   8 décembre 2026 à la demande de la fondatrice (paiement pilote de 0,001 π, uniquement en Pi).
+   Quand une adresse figure dans ADRESSES_EN_PAUSE :
      1. bandeau d'information en haut des pages de paiement ;
      2. boutons de paiement renommés « Paiements en pause » (ils restent utilisables au
         clavier et affichent l'explication) ;
      3. garde-fou : Pi.createPayment n'ouvre plus de paiement sur cette adresse.
-   Le serveur refuse aussi tout paiement Mainnet (voir api/payment-approve.js).
+   Pour remettre en pause : ajouter "hilaila.github.io" à ADRESSES_EN_PAUSE (et, côté serveur,
+   variable Vercel PAIEMENTS_MAINNET = pause).
+   Indépendamment de la pause, aucun jeton GTCπ n'est émis depuis l'adresse principale
+   (ADRESSES_PRINCIPALES ; le serveur le refuse aussi).
    Non concernés : l'adresse de test (Testnet) et les essais locaux. Les paiements déjà
    signés restent finalisés normalement à la connexion.
    Aucune donnée n'est envoyée ni conservée par ce script. */
@@ -14,9 +19,11 @@
   "use strict";
   if (window.GTCPaiements) return;
 
-  var ADRESSES_EN_PAUSE = ["hilaila.github.io"];
+  var ADRESSES_EN_PAUSE = [];                          // paiements rouverts le 8 décembre 2026
+  var ADRESSES_PRINCIPALES = ["hilaila.github.io"];   // application Mainnet (vrais Pi)
   var forcer = /[?&]pause-paiements=1(&|$)/.test(location.search); // aperçu et tests
   var pause = forcer || ADRESSES_EN_PAUSE.indexOf(location.hostname) !== -1;
+  var principale = forcer || ADRESSES_PRINCIPALES.indexOf(location.hostname) !== -1;
 
   var TXT = {
     fr: {
@@ -44,7 +51,7 @@
     pause: pause,
     // Adresse principale = application Mainnet : aucun jeton GTCπ n'y est émis (règles Pi :
     // transactions uniquement en Pi). ?pause-paiements=1 la simule pour un aperçu.
-    adressePrincipale: pause,
+    adressePrincipale: principale,
     bouton: function () { return t("bouton"); },
     message: function () { return t("clic"); }
   };

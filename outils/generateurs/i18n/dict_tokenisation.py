@@ -142,8 +142,8 @@ EXACT = {
  "✓ DEMANDE ENREGISTRÉE": "✓ REQUEST RECORDED",
  "Phase pilote — paiement pilote en Pi réels.": "Pilot phase — pilot payment in real Pi.",
  "Phase pilote — réseau principal de Pi Network.": "Pilot phase — Pi Network main network.",
- "Sur cette adresse, les paiements sont en pause et aucun jeton n'est émis. Quand les paiements rouvriront, ce paiement pilote se fera en Pi réels, uniquement en Pi.":
-   "On this address, payments are paused and no token is issued. When payments reopen, this pilot payment will be made in real Pi, in Pi only.",
+ "Sur cette adresse, le paiement pilote se fait en Pi réels, uniquement en Pi, et aucun jeton n'est émis.":
+   "On this address, the pilot payment is made in real Pi, in Pi only, and no token is issued.",
  "Aucun jeton n'est émis depuis l'adresse principale pendant la phase pilote.": "No token is issued from the main address during the pilot phase.",
  "Aucun jeton n'est émis pour un paiement fait sur le réseau principal de Pi pendant la phase pilote.": "No token is issued for a payment made on the Pi main network during the pilot phase.",
  "La date de signature du certificat foncier n'est pas valide.": "The land certificate signing date is not valid.",
