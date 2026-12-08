@@ -597,7 +597,7 @@ async function investInProject(projetId) {
         await Pi.createPayment(
             {
                 amount: montantPiTest,
-                memo: `Investissement RWA: ${projet.titre} (${unites} unites)`,
+                memo: `Participation pilote: ${projet.titre} (${unites} unites)`,
                 metadata: { projetId, unites, montantGtcp }
             },
             {
