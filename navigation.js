@@ -5,6 +5,7 @@
    Français et anglais ; utilisable au clavier (Échap pour fermer, Tab reste dans le menu)
    et annoncé aux lecteurs d'écran.
    Pour ajouter une page au menu : une ligne dans PAGES ci-dessous.
+   testnet: true = page réservée à l'application Pi Testnet, absente du menu sur l'adresse principale.
    Aucune donnée n'est envoyée ni conservée par ce script. */
 (function () {
   "use strict";
@@ -17,6 +18,7 @@
     { g: "app", f: "investissement.html", fr: "Investir", en: "Invest" },
     { g: "app", f: "marketplace.html", fr: "Marché agro-pastoral (démonstration)", en: "Agro-pastoral market (demo)" },
     { g: "app", f: "pioneer.html", fr: "Mon espace Pioneer", en: "My Pioneer space" },
+    { g: "app", f: "pool-gtcp.html", fr: "Pool GTCπ (Pi Testnet)", en: "GTCπ pool (Pi Testnet)", testnet: true },
     { g: "savoir", f: "pourquoi.html", fr: "Pourquoi GeoTerraChain QFS ?", en: "Why GeoTerraChain QFS?" },
     { g: "savoir", f: "vision-geoterrachain-qfs-premium-v2.html", fr: "Vision 2026", en: "Vision 2026" },
     { g: "savoir", f: "litepaper.html", fr: "Litepaper investisseurs", en: "Investor litepaper" },
@@ -108,7 +110,7 @@
     html += '<div class="gm-tete"><b id="gtc-menu-titre">' + t("titre") + '</b>' +
             '<button type="button" class="gm-fermer" aria-label="' + t("fermer") + '">✕</button></div>';
     GROUPES.forEach(function (g) {
-      var liste = PAGES.filter(function (p) { return p.g === g; });
+      var liste = PAGES.filter(function (p) { return p.g === g && !(p.testnet && location.hostname === "hilaila.github.io"); });
       html += '<nav aria-label="' + t(g) + '"><h2>' + t(g) + '</h2><ul>';
       liste.forEach(function (p) {
         var cur = p.f === page;

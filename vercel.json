@@ -1,5 +1,17 @@
 {
   "routes": [
-    { "src": "/validation-key.txt", "dest": "/validation-key-testnet.txt" }
+    {
+      "src": "/validation-key.txt",
+      "dest": "/validation-key-testnet.txt"
+    },
+    {
+      "src": "/.well-known/pi.toml",
+      "dest": "/pi-testnet.toml",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=300"
+      }
+    }
   ]
 }

@@ -14,6 +14,12 @@ Stellar Testnet). Projet indépendant — Côte d'Ivoire, zone UEMOA.
 - `validation-key-testnet.txt` : application Pi Testnet, adresse <https://hilailagithubio-testnet.vercel.app>.
   Sur Vercel, `vercel.json` sert ce fichier à la place de `validation-key.txt` ; GitHub Pages ignore `vercel.json`.
 
+**Pool GTCπ (application Pi Testnet uniquement).** `pool-gtcp.html` + `pool-gtcp.js` lisent en direct, sur le Pi Testnet
+(`https://api.testnet.minepi.com`), le jeton GTCπ de test et son pool officiel GTCπ / Pi de test (lecture seule). Sur
+l'adresse principale, rien n'est lu et la page est absente du menu. `pi-testnet.toml` est servi par Vercel à
+`/.well-known/pi.toml` en texte simple (route dans `vercel.json`) ; y renseigner, comme dans `pool-gtcp.js`, l'adresse
+publique G… du portefeuille Émetteur, jamais sa clé secrète. Test : `node tests/pool.js`.
+
 > L'application ne demande jamais la phrase secrète de 24 mots d'un Pioneer et n'exige pas de KYC :
 > elle accepte les Pioneers vérifiés par Pi Network. Aucune clé ni aucun secret ne doit figurer dans
 > ce dépôt public.
