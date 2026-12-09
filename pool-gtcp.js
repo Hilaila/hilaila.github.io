@@ -11,7 +11,7 @@
   "use strict";
   var GTCP_PI = {
     code: "GTCP",
-    emetteur: "",                                  // adresse publique G… de l'Émetteur (à renseigner)
+    emetteur: "GCASGUFXJNR6KG7E62ZX2IR45HSEYCUIOFYJKG6224UVCFC4M5S452YC", // Émetteur (portefeuille d'application Pi Testnet, 9 déc. 2026)
     horizon: "https://api.testnet.minepi.com"      // Pi Testnet (documentation officielle de Pi)
   };
   var root = document.documentElement;

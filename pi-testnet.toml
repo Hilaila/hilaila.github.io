@@ -1,11 +1,11 @@
 # GeoTerraChain QFS — jeton GTCπ de test sur le Pi Testnet (aucune valeur réelle)
 # Servi en texte simple à https://hilailagithubio-testnet.vercel.app/.well-known/pi.toml
 # (route dans vercel.json ; GitHub Pages, adresse principale, ne le sert pas).
-# issuer = adresse publique G… du portefeuille Émetteur, à renseigner. Jamais de clé secrète ici.
+# issuer = adresse publique G… du portefeuille Émetteur (jamais de clé secrète ici).
 
 [[CURRENCIES]]
 code="GTCP"
-issuer="EMETTEUR_A_RENSEIGNER"
+issuer="GCASGUFXJNR6KG7E62ZX2IR45HSEYCUIOFYJKG6224UVCFC4M5S452YC"
 name="GTCπ (test)"
 desc="Jeton de test de GeoTerraChain QFS sur le Pi Testnet, pour essayer le pool officiel de Pi Network. Aucune valeur réelle."
 image="https://hilailagithubio-testnet.vercel.app/gtcp-pi-testnet.png"

@@ -27,11 +27,11 @@ async function ouvrir(browser, hote, cas, emetteur) {
     let p = decodeURIComponent(new URL(route.request().url()).pathname); if (p.endsWith("/")) p += "index.html";
     if (p === "/.well-known/pi.toml") {
       if (hote === "hilaila.github.io") return route.fulfill({ status: 404, body: "" });
-      const s = fs.readFileSync(path.join(ROOT, "pi-testnet.toml"), "utf8").replace("EMETTEUR_A_RENSEIGNER", EMETTEUR);
+      const s = fs.readFileSync(path.join(ROOT, "pi-testnet.toml"), "utf8").replace(/issuer="[^"]*"/, 'issuer="' + EMETTEUR + '"');
       return route.fulfill({ status: 200, contentType: "text/plain; charset=utf-8", body: s });
     }
-    if (p === "/pool-gtcp.js" && emetteur) {
-      const s = fs.readFileSync(path.join(ROOT, "pool-gtcp.js"), "utf8").replace('emetteur: ""', 'emetteur: "' + emetteur + '"');
+    if (p === "/pool-gtcp.js") {
+      const s = fs.readFileSync(path.join(ROOT, "pool-gtcp.js"), "utf8").replace(/emetteur: "[^"]*"/, 'emetteur: "' + emetteur + '"');
       return route.fulfill({ status: 200, contentType: "text/javascript", body: s });
     }
     const f = path.join(ROOT, p);
@@ -106,6 +106,8 @@ async function ouvrir(browser, hote, cas, emetteur) {
   const toml = fs.readFileSync(path.join(ROOT, "pi-testnet.toml"), "utf8");
   check(["code=", "issuer=", "name=", "desc=", "image=\"https://"].every((k) => toml.includes(k)) && toml.includes("[[CURRENCIES]]"), "pi.toml : champs obligatoires de Pi présents");
   check(!/S[A-Z2-7]{55}/.test(toml), "pi.toml : aucune clé secrète");
+  const emis = (fs.readFileSync(path.join(ROOT, "pool-gtcp.js"), "utf8").match(/emetteur: "([^"]*)"/) || [])[1];
+  check(emis && toml.includes('issuer="' + emis + '"'), "pi.toml et page : même adresse d'Émetteur");
   const v = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
   const rt = v.routes.find((x) => x.src === "/.well-known/pi.toml");
   check(rt && rt.dest === "/pi-testnet.toml" && /text\/plain/.test(rt.headers["Content-Type"]), "vercel.json : pi.toml servi en texte simple");
