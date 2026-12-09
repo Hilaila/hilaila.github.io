@@ -43,7 +43,7 @@ async function ouvrir(browser, hote, cas, emetteur) {
     const u = route.request().url(); appels.push(u);
     if (cas === "panne") return route.fulfill({ status: 503, body: "" });
     const j = (o) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(o) });
-    if (u.includes("/accounts/")) return j({ id: EMETTEUR, home_domain: cas === "pool" ? hote : undefined });
+    if (u.includes("/accounts/")) return j({ id: EMETTEUR, home_domain: cas === "pool" ? "gtcqfs-testnet.vercel.app" : undefined });
     if (u.includes("/assets?")) return j(cas === "absent" ? VIDE : JETON);
     if (u.includes("/liquidity_pools?")) return j(cas === "pool" ? POOL : VIDE);
     return route.fulfill({ status: 404, body: "" });

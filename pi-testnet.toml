@@ -1,5 +1,6 @@
 # GeoTerraChain QFS — jeton GTCπ de test sur le Pi Testnet (aucune valeur réelle)
-# Servi en texte simple à https://hilailagithubio-testnet.vercel.app/.well-known/pi.toml
+# Servi en texte simple à https://gtcqfs-testnet.vercel.app/.well-known/pi.toml (domaine de l'Émetteur,
+# 32 caractères au plus) et à https://hilailagithubio-testnet.vercel.app/.well-known/pi.toml (même site Vercel)
 # (route dans vercel.json ; GitHub Pages, adresse principale, ne le sert pas).
 # issuer = adresse publique G… du portefeuille Émetteur (jamais de clé secrète ici).
 

@@ -12,6 +12,7 @@
   var GTCP_PI = {
     code: "GTCP",
     emetteur: "GCASGUFXJNR6KG7E62ZX2IR45HSEYCUIOFYJKG6224UVCFC4M5S452YC", // Émetteur (portefeuille d'application Pi Testnet, 9 déc. 2026)
+    domaine: "gtcqfs-testnet.vercel.app",          // domaine de l'Émetteur (32 caractères au plus), même site Vercel
     horizon: "https://api.testnet.minepi.com"      // Pi Testnet (documentation officielle de Pi)
   };
   var root = document.documentElement;
@@ -149,7 +150,7 @@
     etape("e1", /^G[A-Z2-7]{55}$/.test(GTCP_PI.emetteur));
     etape("e2", emis);
     etape("e3", emis);
-    etape("e4", Boolean(etat.domaine) && etat.domaine === location.hostname);
+    etape("e4", Boolean(etat.domaine) && etat.domaine === GTCP_PI.domaine);
     etape("e5", etat.toml);
     etape("e6", Boolean(etat.pool));
   }
