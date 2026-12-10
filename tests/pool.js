@@ -92,6 +92,7 @@ async function ouvrir(browser, hote, cas, emetteur) {
   check(r.txt.includes("6 000 GTCπ") && r.txt.includes("1 000 Pi"), "Pool : réserves 6 000 GTCπ et 1 000 Pi de test");
   check(/0,166667/.test(r.txt), "Pool : prix indicatif 0,166667 Pi de test / GTCπ");
   check(r.txt.includes("0,3 %"), "Pool : frais 0,3 %");
+  check(/Comptes détenteurs de GTCπ\s*4/.test(r.txt), "Pool : comptes détenteurs de GTCπ affichés (4)");
   check(r.txt.includes("1 Pi de test donnerait environ 5,976 GTCπ"), "Pool : exemple de swap calculé (x · y = k, frais 0,30 %)");
   const swap = await r.page.$$eval("#swap-ou-ordre ol.how li", (l) => l.length);
   check(swap === 6, "Section « Swap ou ordre ? » : 6 explications");

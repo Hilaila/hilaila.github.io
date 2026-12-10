@@ -136,6 +136,7 @@
         ligne(t("parts"), nombre(etat.pool.total_shares), false) +
         ligne(t("frais"), nombre((Number(etat.pool.fee_bp) || 0) / 100, 2) + " %", false) +
         ligne(t("comptes"), nombre(etat.pool.total_trustlines, 0), false) +
+        (etat.jeton ? ligne(t("detenteurs"), nombre(etat.jeton.accounts && etat.jeton.accounts.authorized != null ? etat.jeton.accounts.authorized : etat.jeton.num_accounts, 0), true) : "") +
         "</div>";
       var f = 1 - (Number(etat.pool.fee_bp) || 0) / 10000, sortie = (g > 0 && p > 0) ? g * f / (p + f) : NaN;   // x · y = k, 1 Pi de test
       if (isFinite(sortie)) h += '<p class="msg">' + t("exemple").replace("{g}", nombre(sortie, 3)) + "</p>";
