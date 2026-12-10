@@ -28,7 +28,8 @@
       erreur: "Lecture du Pi Testnet impossible pour le moment. Réessayez plus tard.",
       reserveG: "Réserve GTCπ", reserveP: "Réserve Pi de test", prix: "Prix indicatif", parts: "Parts du pool",
       frais: "Frais (restent dans le pool)", comptes: "Comptes détenteurs de parts", jeton: "GTCπ en circulation", detenteurs: "Comptes détenteurs de GTCπ",
-      unitePrix: "Pi de test / GTCπ", maj: "Lu le "
+      unitePrix: "Pi de test / GTCπ", maj: "Lu le ",
+      exemple: "Exemple de swap : 1 Pi de test donnerait environ {g} GTCπ (frais de 0,30 % inclus, prix du moment)."
     },
     en: {
       principale: "The GTCπ pool belongs to GeoTerraChain QFS's <b>Pi Testnet app</b>. No pool is offered on the main (Mainnet) address, and nothing is read there.",
@@ -38,7 +39,8 @@
       erreur: "Pi Testnet cannot be read right now. Please try again later.",
       reserveG: "GTCπ reserve", reserveP: "Test Pi reserve", prix: "Indicative price", parts: "Pool shares",
       frais: "Fee (stays in the pool)", comptes: "Accounts holding shares", jeton: "GTCπ in circulation", detenteurs: "Accounts holding GTCπ",
-      unitePrix: "test Pi / GTCπ", maj: "Read on "
+      unitePrix: "test Pi / GTCπ", maj: "Read on ",
+      exemple: "Swap example: 1 test Pi would give about {g} GTCπ (0.30% fee included, current price)."
     }
   };
   function lang() { return root.getAttribute("data-lang") === "en" ? "en" : "fr"; }
@@ -135,6 +137,8 @@
         ligne(t("frais"), nombre((Number(etat.pool.fee_bp) || 0) / 100, 2) + " %", false) +
         ligne(t("comptes"), nombre(etat.pool.total_trustlines, 0), false) +
         "</div>";
+      var f = 1 - (Number(etat.pool.fee_bp) || 0) / 10000, sortie = (g > 0 && p > 0) ? g * f / (p + f) : NaN;   // x · y = k, 1 Pi de test
+      if (isFinite(sortie)) h += '<p class="msg">' + t("exemple").replace("{g}", nombre(sortie, 3)) + "</p>";
     } else if (etat.cas === "sansPool") {
       h = '<p class="msg">' + t("sansPool") + '</p><div class="prms">' +
         ligne(t("jeton"), nombre(circulation(etat.jeton)) + " GTCπ", true) +
