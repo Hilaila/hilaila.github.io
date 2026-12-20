@@ -31,6 +31,8 @@ ENTRIES = [
   ("2026-12-20", "20 décembre 2026", "20 December 2026", [
     ("contenu", "Nouvelle page « GTC AgroMarket » (module en conception), en français et en anglais : comment tout producteur, membre d'une coopérative ou producteur particulier, pourra vendre sa récolte avant de la récolter, avec un contrat écrit, une avance et un contrôle à la livraison. Paiements prévus uniquement en Pi ; pilote sur le Pi Testnet, avec des Pi de test. Le module n'est pas encore disponible dans l'application.",
                 "New “GTC AgroMarket” page (module in design), in French and English: how any producer, whether a cooperative member or on their own, will be able to sell their harvest before harvesting it, with a written contract, an advance payment and a check at delivery. Payments planned in Pi only; pilot on the Pi Testnet, with test Pi. The module is not yet available in the app."),
+    ("contenu", "Page « Le film » : nouveau film GTC AgroMarket (2 min 30, en français). Décors dessinés et musique originaux, voix de synthèse, vrais écrans de la page, chiffres officiels avec leur source (Banque africaine de développement, PNUE, FAO).",
+                "“The film” page: new GTC AgroMarket film (2 min 30, in French). Original drawn backdrops and music, synthetic voice, real screens of the page, official figures with their source (African Development Bank, UNEP, FAO)."),
   ]),
   ("2026-12-12", "12 décembre 2026", "12 December 2026", [
     ("app", "Paiement pilote sur l'adresse principale (application Mainnet) : les textes précisent qu'il aboutira dès que le portefeuille multisignature de l'application sera approuvé par la Core Team de Pi et connecté. La demande est en cours d'examen chez Pi ; les paiements restent ouverts.",
