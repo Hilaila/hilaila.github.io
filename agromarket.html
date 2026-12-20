@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,6 +19,16 @@
 <meta name="twitter:description" content="Module en conception : tout producteur, en coopérative ou particulier, vend sa récolte avant de la récolter. Paiements en Pi uniquement. Phase pilote.">
 <meta name="twitter:image" content="https://hilaila.github.io/videos/apercu-lien.jpg">
 
+<script>
+  // Langue : même réglage que le reste du site (localStorage gtcLang).
+  (function () {
+    var l = null;
+    try { l = localStorage.getItem("gtcLang"); } catch (e) {}
+    if (l !== "fr" && l !== "en") l = (navigator.language || "fr").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
+    document.documentElement.setAttribute("data-lang", l);
+    document.documentElement.lang = l;
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
@@ -125,7 +135,7 @@ header {
 .rule { display: grid; gap: 4px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border-soft); background: rgba(255,255,255,.02); }
 @media (min-width: 720px) { .rule { grid-template-columns: 260px 1fr; gap: 16px; } }
 .rule b { font-size: 13.5px; color: var(--white); }
-.rule span { font-size: 13.5px; color: var(--text); line-height: 1.6; }
+.rule > span { font-size: 13.5px; color: var(--text); line-height: 1.6; }
 
 .list { list-style: none; display: grid; gap: 10px; margin-top: 16px; max-width: 760px; }
 .list li { position: relative; padding-left: 22px; color: var(--text); font-size: 13.5px; line-height: 1.7; }
@@ -146,6 +156,12 @@ header {
 
 footer { border-top: 1px solid var(--border-soft); padding: 30px 0; margin-top: 40px; text-align: center; }
 footer .copy { font-size: 10.5px; color: #8A8A8A; }
+
+[data-lang="fr"] .en, [data-lang="en"] .fr { display: none !important; }
+.lang { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--border-soft); border-radius: 999px; margin-bottom: 18px; }
+.lang button { font: inherit; font-size: 12px; font-weight: 800; letter-spacing: 1px; min-height: 32px; padding: 6px 14px; border-radius: 999px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.lang button.on { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #080808; }
+.lang button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
 </style>
 <style id="gtc-moins-animations">/* Réglage « réduire les animations » du téléphone respecté */
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
@@ -161,184 +177,211 @@ footer .copy { font-size: 10.5px; color: #8A8A8A; }
     <div class="nav">
         <a href="index.html" class="logo-row"><img src="logo-160.webp" alt="GeoTerraChain QFS"></a>
         <nav class="nav-links">
-            <a href="index.html">Accueil</a>
-            <a href="index.html#actifs">Explorer</a>
-            <a href="investissement.html">Investir</a>
-            <a href="tokenisation.html">Tokeniser</a>
-            <a href="marketplace.html">Marché</a>
-            <a href="guide-aide-geoterrachain-qfs.html">Guide &amp; Aide</a>
-            <a href="pioneer.html">Mon espace</a>
+            <a href="index.html"><span class="fr">Accueil</span><span class="en">Home</span></a>
+            <a href="index.html#actifs"><span class="fr">Explorer</span><span class="en">Explore</span></a>
+            <a href="investissement.html"><span class="fr">Investir</span><span class="en">Invest</span></a>
+            <a href="tokenisation.html"><span class="fr">Tokeniser</span><span class="en">Tokenise</span></a>
+            <a href="marketplace.html"><span class="fr">Marché</span><span class="en">Market</span></a>
+            <a href="guide-aide-geoterrachain-qfs.html"><span class="fr">Guide &amp; Aide</span><span class="en">Help &amp; FAQ</span></a>
+            <a href="pioneer.html"><span class="fr">Mon espace</span><span class="en">My space</span></a>
         </nav>
-        <a href="index.html" class="back-home">← Accueil</a>
+        <a href="index.html" class="back-home"><span class="fr">← Accueil</span><span class="en">← Home</span></a>
     </div>
 </header>
 
 <main class="wrap">
 
     <div class="hero-intro">
-        <div class="eyebrow">Module en conception · Phase pilote</div>
+        <div class="lang" role="group" aria-label="Langue / Language">
+            <button type="button" data-l="fr" lang="fr">FR</button>
+            <button type="button" data-l="en" lang="en">EN</button>
+        </div>
+        <div class="eyebrow"><span class="fr">Module en conception · Phase pilote</span><span class="en">Module in design · Pilot phase</span></div>
         <h1>GTC AgroMarket</h1>
-        <p class="tag">Vendre sa récolte avant de la récolter, pour qu'elle ne pourrisse plus au bord du champ faute d'acheteur.</p>
-        <p>Le module s'adresse à tout producteur : membre d'une coopérative ou producteur particulier, même avec un demi-hectare.</p>
-        <div class="pilot-note">⚠️ Module en conception : il n'est pas encore disponible dans l'application. Le pilote se fera sur le Pi Testnet, avec des Pi de test : aucun Pi réel n'y sera engagé.</div>
+        <p class="tag"><span class="fr">Vendre sa récolte avant de la récolter, pour qu'elle ne pourrisse plus au bord du champ faute d'acheteur.</span><span class="en">Sell your harvest before harvesting it, so it no longer rots at the edge of the field for lack of a buyer.</span></p>
+        <p><span class="fr">Le module s'adresse à tout producteur : membre d'une coopérative ou producteur particulier, même avec un demi-hectare.</span><span class="en">The module is for every producer: a cooperative member or a producer on their own, even with half a hectare.</span></p>
+        <div class="pilot-note"><span class="fr">⚠️ Module en conception : il n'est pas encore disponible dans l'application. Le pilote se fera sur le Pi Testnet, avec des Pi de test : aucun Pi réel n'y sera engagé.</span><span class="en">⚠️ Module in design: it is not yet available in the app. The pilot will run on the Pi Testnet, with test Pi: no real Pi will be involved.</span></div>
     </div>
 
     <section class="section" aria-labelledby="t-constat">
-        <h2 id="t-constat">Le constat</h2>
+        <h2 id="t-constat"><span class="fr">Le constat</span><span class="en">The problem</span></h2>
         <div class="stats">
             <div class="card stat">
-                <div class="num">23 %</div>
-                <p>de la nourriture est perdue entre la récolte et la vente au détail en Afrique subsaharienne, le taux le plus élevé au monde.</p>
-                <div class="src">Source : FAO, indicateur des pertes alimentaires, 2023.</div>
+                <div class="num"><span class="fr">23 %</span><span class="en">23%</span></div>
+                <p><span class="fr">de la nourriture est perdue entre la récolte et la vente au détail en Afrique subsaharienne, le taux le plus élevé au monde.</span><span class="en">of food is lost between harvest and retail in sub-Saharan Africa, the highest rate in the world.</span></p>
+                <div class="src"><span class="fr">Source : FAO, indicateur des pertes alimentaires, 2023.</span><span class="en">Source: FAO, food loss indicator, 2023.</span></div>
             </div>
             <div class="card stat">
-                <div class="num">50 %</div>
-                <p>de pertes pour les fruits et légumes dans les exploitations d'Afrique subsaharienne, et 18 % pour les céréales et légumineuses.</p>
-                <div class="src">Source : FAO, chiffres cités par ONU Info, 2020.</div>
+                <div class="num"><span class="fr">50 %</span><span class="en">50%</span></div>
+                <p><span class="fr">de pertes pour les fruits et légumes dans les exploitations d'Afrique subsaharienne, et 18 % pour les céréales et légumineuses.</span><span class="en">losses of fruit and vegetables on farms in sub-Saharan Africa, and 18% for cereals and pulses.</span></p>
+                <div class="src"><span class="fr">Source : FAO, chiffres cités par ONU Info, 2020.</span><span class="en">Source: FAO, figures quoted by UN News, 2020.</span></div>
             </div>
         </div>
-        <p class="lead" style="margin-top:16px">Une récolte mûre sans acheteur au bon moment fait partie de ces pertes. C'est le problème que GTC AgroMarket veut résoudre.</p>
+        <p class="lead" style="margin-top:16px"><span class="fr">Une récolte mûre sans acheteur au bon moment fait partie de ces pertes. C'est le problème que GTC AgroMarket veut résoudre.</span><span class="en">A ripe harvest with no buyer at the right time is part of these losses. This is the problem GTC AgroMarket sets out to solve.</span></p>
     </section>
 
     <section class="section" aria-labelledby="t-principe">
-        <h2 id="t-principe">Le principe</h2>
-        <p class="lead">Organiser le marché avant la production, au lieu de produire puis chercher à vendre. L'acheteur réserve une part de la récolte prévue et verse une avance. La livraison contrôlée au point de collecte déclenche le paiement du solde.</p>
-        <p class="lead">Les acheteurs visés consomment ou transforment : rizeries, grossistes, cantines scolaires, transformateurs, exportateurs, et familles de la diaspora pour leur consommation.</p>
-        <div class="chips" aria-label="Cinq garanties">
-            <span class="chip">Parcelle vérifiée</span>
-            <span class="chip">Contrat écrit</span>
-            <span class="chip">Avance versée</span>
-            <span class="chip">Contrôle à la livraison</span>
-            <span class="chip">Traçabilité de chaque sac</span>
+        <h2 id="t-principe"><span class="fr">Le principe</span><span class="en">The principle</span></h2>
+        <p class="lead"><span class="fr">Organiser le marché avant la production, au lieu de produire puis chercher à vendre. L'acheteur réserve une part de la récolte prévue et verse une avance. La livraison contrôlée au point de collecte déclenche le paiement du solde.</span><span class="en">Organise the market before production, instead of producing first and then looking for a buyer. The buyer reserves part of the expected harvest and pays an advance. The checked delivery at the collection point triggers payment of the balance.</span></p>
+        <p class="lead"><span class="fr">Les acheteurs visés consomment ou transforment : rizeries, grossistes, cantines scolaires, transformateurs, exportateurs, et familles de la diaspora pour leur consommation.</span><span class="en">The target buyers consume or process: rice mills, wholesalers, school canteens, processors, exporters, and diaspora families buying for their own use.</span></p>
+        <div class="chips">
+            <span class="chip"><span class="fr">Parcelle vérifiée</span><span class="en">Verified plot</span></span>
+            <span class="chip"><span class="fr">Contrat écrit</span><span class="en">Written contract</span></span>
+            <span class="chip"><span class="fr">Avance versée</span><span class="en">Advance paid</span></span>
+            <span class="chip"><span class="fr">Contrôle à la livraison</span><span class="en">Check at delivery</span></span>
+            <span class="chip"><span class="fr">Traçabilité de chaque sac</span><span class="en">Every bag traceable</span></span>
         </div>
-        <p class="small">Cinq garanties qu'un simple site d'annonces n'offre pas.</p>
+        <p class="small"><span class="fr">Cinq garanties qu'un simple site d'annonces n'offre pas.</span><span class="en">Five guarantees that a simple listings site does not offer.</span></p>
     </section>
 
     <section class="section" aria-labelledby="t-parcours">
-        <h2 id="t-parcours">Le parcours en 8 étapes</h2>
+        <h2 id="t-parcours"><span class="fr">Le parcours en 8 étapes</span><span class="en">The journey in 8 steps</span></h2>
         <ol class="steps">
-            <li><div><span class="who">Producteur</span><h3>S'inscrire et enregistrer sa parcelle</h3><p>Connexion avec Pi, point GPS pris sur place et photos datées. Le point GPS reste privé.</p></div></li>
-            <li><div><span class="who">Producteur</span><h3>Déclarer sa culture</h3><p>Culture, superficie, date de semis, rendement prévu et période de récolte, vérifiés par un agent de terrain ou la coopérative.</p></div></li>
-            <li><div><span class="who">Producteur</span><h3>Publier son offre</h3><p>Quantité, qualité, prix, date et lieu de livraison. La quantité vendable dépend de son niveau de confiance.</p></div></li>
-            <li><div><span class="who">Acheteur</span><h3>Réserver et verser l'avance</h3><p>L'avance est reversée tout de suite au producteur, qui achète ses semences et ses engrais.</p></div></li>
-            <li><div><span class="who">Agent de terrain</span><h3>Suivre la culture</h3><p>Trois visites avec photos : au semis, à mi-parcours et avant la récolte.</p></div></li>
-            <li><div><span class="who">Point de collecte</span><h3>Réceptionner la récolte</h3><p>Pesée, contrôle de la qualité et QR code sur chaque sac.</p></div></li>
-            <li><div><span class="who">Acheteur</span><h3>Payer le solde</h3><p>La marchandise lui est remise une fois le paiement confirmé, et le solde est reversé aussitôt au producteur.</p></div></li>
-            <li><div><span class="who">GeoTerraChain QFS</span><h3>Clôturer le contrat</h3><p>L'historique du producteur est mis à jour et son niveau de confiance ajusté.</p></div></li>
+            <li><div><span class="who"><span class="fr">Producteur</span><span class="en">Producer</span></span><h3><span class="fr">S'inscrire et enregistrer sa parcelle</span><span class="en">Sign up and register the plot</span></h3><p><span class="fr">Connexion avec Pi, point GPS pris sur place et photos datées. Le point GPS reste privé.</span><span class="en">Sign in with Pi, GPS point taken on site and dated photos. The GPS point stays private.</span></p></div></li>
+            <li><div><span class="who"><span class="fr">Producteur</span><span class="en">Producer</span></span><h3><span class="fr">Déclarer sa culture</span><span class="en">Declare the crop</span></h3><p><span class="fr">Culture, superficie, date de semis, rendement prévu et période de récolte, vérifiés par un agent de terrain ou la coopérative.</span><span class="en">Crop, area, sowing date, expected yield and harvest period, checked by a field agent or the cooperative.</span></p></div></li>
+            <li><div><span class="who"><span class="fr">Producteur</span><span class="en">Producer</span></span><h3><span class="fr">Publier son offre</span><span class="en">Publish the offer</span></h3><p><span class="fr">Quantité, qualité, prix, date et lieu de livraison. La quantité vendable dépend de son niveau de confiance.</span><span class="en">Quantity, quality, price, delivery date and place. The quantity that can be sold depends on the producer's trust level.</span></p></div></li>
+            <li><div><span class="who"><span class="fr">Acheteur</span><span class="en">Buyer</span></span><h3><span class="fr">Réserver et verser l'avance</span><span class="en">Reserve and pay the advance</span></h3><p><span class="fr">L'avance est reversée tout de suite au producteur, qui achète ses semences et ses engrais.</span><span class="en">The advance is passed on straight away to the producer, who buys seeds and fertiliser.</span></p></div></li>
+            <li><div><span class="who"><span class="fr">Agent de terrain</span><span class="en">Field agent</span></span><h3><span class="fr">Suivre la culture</span><span class="en">Monitor the crop</span></h3><p><span class="fr">Trois visites avec photos : au semis, à mi-parcours et avant la récolte.</span><span class="en">Three visits with photos: at sowing, mid-season and before harvest.</span></p></div></li>
+            <li><div><span class="who"><span class="fr">Point de collecte</span><span class="en">Collection point</span></span><h3><span class="fr">Réceptionner la récolte</span><span class="en">Receive the harvest</span></h3><p><span class="fr">Pesée, contrôle de la qualité et QR code sur chaque sac.</span><span class="en">Weighing, quality check and a QR code on every bag.</span></p></div></li>
+            <li><div><span class="who"><span class="fr">Acheteur</span><span class="en">Buyer</span></span><h3><span class="fr">Payer le solde</span><span class="en">Pay the balance</span></h3><p><span class="fr">La marchandise lui est remise une fois le paiement confirmé, et le solde est reversé aussitôt au producteur.</span><span class="en">The goods are handed over once the payment is confirmed, and the balance is passed on at once to the producer.</span></p></div></li>
+            <li><div><span class="who">GeoTerraChain QFS</span><h3><span class="fr">Clôturer le contrat</span><span class="en">Close the contract</span></h3><p><span class="fr">L'historique du producteur est mis à jour et son niveau de confiance ajusté.</span><span class="en">The producer's history is updated and their trust level adjusted.</span></p></div></li>
         </ol>
     </section>
 
     <section class="section" aria-labelledby="t-deux">
-        <h2 id="t-deux">En coopérative ou producteur particulier</h2>
-        <p class="lead">Un producteur seul accède au même marché qu'un membre de coopérative. Chaque rôle de la coopérative a un remplaçant.</p>
+        <h2 id="t-deux"><span class="fr">En coopérative ou producteur particulier</span><span class="en">In a cooperative or on their own</span></h2>
+        <p class="lead"><span class="fr">Un producteur seul accède au même marché qu'un membre de coopérative. Chaque rôle de la coopérative a un remplaçant.</span><span class="en">A producer on their own gets the same market access as a cooperative member. Every role of the cooperative has a replacement.</span></p>
         <div class="paths">
             <div class="card">
-                <h3>Producteur en coopérative</h3>
+                <h3><span class="fr">Producteur en coopérative</span><span class="en">Cooperative member</span></h3>
                 <dl>
-                    <div><dt>Vérification</dt><dd>La coopérative et son technicien</dd></div>
-                    <div><dt>Regroupement des volumes</dt><dd>La coopérative regroupe ses membres</dd></div>
-                    <div><dt>Livraison manquante</dt><dd>Complétée par les autres membres</dd></div>
-                    <div><dt>Point de collecte</dt><dd>Le magasin de la coopérative</dd></div>
-                    <div><dt>Litige</dt><dd>La coopérative, puis GeoTerraChain QFS</dd></div>
+                    <div><dt><span class="fr">Vérification</span><span class="en">Verification</span></dt><dd><span class="fr">La coopérative et son technicien</span><span class="en">The cooperative and its technician</span></dd></div>
+                    <div><dt><span class="fr">Regroupement des volumes</span><span class="en">Pooling volumes</span></dt><dd><span class="fr">La coopérative regroupe ses membres</span><span class="en">The cooperative pools its members</span></dd></div>
+                    <div><dt><span class="fr">Livraison manquante</span><span class="en">Missing delivery</span></dt><dd><span class="fr">Complétée par les autres membres</span><span class="en">Made up by the other members</span></dd></div>
+                    <div><dt><span class="fr">Point de collecte</span><span class="en">Collection point</span></dt><dd><span class="fr">Le magasin de la coopérative</span><span class="en">The cooperative's store</span></dd></div>
+                    <div><dt><span class="fr">Litige</span><span class="en">Dispute</span></dt><dd><span class="fr">La coopérative, puis GeoTerraChain QFS</span><span class="en">The cooperative, then GeoTerraChain QFS</span></dd></div>
                 </dl>
             </div>
             <div class="card">
-                <h3>Producteur particulier</h3>
+                <h3><span class="fr">Producteur particulier</span><span class="en">Producer on their own</span></h3>
                 <dl>
-                    <div><dt>Vérification</dt><dd>Un agent de terrain agréé, contrôlé par des visites surprises</dd></div>
-                    <div><dt>Regroupement des volumes</dt><dd>Un lot commun formé par la plateforme : même culture, même zone, même période de récolte</dd></div>
-                    <div><dt>Livraison manquante</dt><dd>Complétée par les membres du lot qui ont un surplus</dd></div>
-                    <div><dt>Point de collecte</dt><dd>Magasin de village, entrepôt d'un commerçant ou camion de l'acheteur</dd></div>
-                    <div><dt>Litige</dt><dd>L'agent de terrain, puis GeoTerraChain QFS</dd></div>
+                    <div><dt><span class="fr">Vérification</span><span class="en">Verification</span></dt><dd><span class="fr">Un agent de terrain agréé, contrôlé par des visites surprises</span><span class="en">An approved field agent, checked by surprise visits</span></dd></div>
+                    <div><dt><span class="fr">Regroupement des volumes</span><span class="en">Pooling volumes</span></dt><dd><span class="fr">Un lot commun formé par la plateforme : même culture, même zone, même période de récolte</span><span class="en">A shared lot formed by the platform: same crop, same area, same harvest period</span></dd></div>
+                    <div><dt><span class="fr">Livraison manquante</span><span class="en">Missing delivery</span></dt><dd><span class="fr">Complétée par les membres du lot qui ont un surplus</span><span class="en">Made up by lot members who have a surplus</span></dd></div>
+                    <div><dt><span class="fr">Point de collecte</span><span class="en">Collection point</span></dt><dd><span class="fr">Magasin de village, entrepôt d'un commerçant ou camion de l'acheteur</span><span class="en">A village store, a trader's warehouse or the buyer's truck</span></dd></div>
+                    <div><dt><span class="fr">Litige</span><span class="en">Dispute</span></dt><dd><span class="fr">L'agent de terrain, puis GeoTerraChain QFS</span><span class="en">The field agent, then GeoTerraChain QFS</span></dd></div>
                 </dl>
             </div>
         </div>
-        <p class="lead" style="margin-top:16px">Le regroupement ne mélange jamais les propriétés ni les paiements : chaque producteur garde son contrat et reçoit son paiement sur son propre compte Pi.</p>
-        <p class="lead">On vérifie le droit de cultiver la parcelle, pas la propriété du terrain. Un locataire ou un exploitant en droit coutumier peut donc vendre sa récolte.</p>
+        <p class="lead" style="margin-top:16px"><span class="fr">Le regroupement ne mélange jamais les propriétés ni les paiements : chaque producteur garde son contrat et reçoit son paiement sur son propre compte Pi.</span><span class="en">Pooling never mixes ownership or payments: each producer keeps their own contract and is paid into their own Pi account.</span></p>
+        <p class="lead"><span class="fr">On vérifie le droit de cultiver la parcelle, pas la propriété du terrain. Un locataire ou un exploitant en droit coutumier peut donc vendre sa récolte.</span><span class="en">What is checked is the right to farm the plot, not land ownership. A tenant or a farmer under customary rights can therefore sell their harvest.</span></p>
     </section>
 
     <section class="section" aria-labelledby="t-niveaux">
-        <h2 id="t-niveaux">Les niveaux de confiance</h2>
-        <p class="lead">Un producteur ne prévend jamais toute sa récolte estimée : la part gardée couvre une récolte plus faible que prévu. Plus il livre ce qu'il a promis, plus il peut vendre d'avance.</p>
+        <h2 id="t-niveaux"><span class="fr">Les niveaux de confiance</span><span class="en">Trust levels</span></h2>
+        <p class="lead"><span class="fr">Un producteur ne prévend jamais toute sa récolte estimée : la part gardée couvre une récolte plus faible que prévu. Plus il livre ce qu'il a promis, plus il peut vendre d'avance.</span><span class="en">A producer never pre-sells all of the estimated harvest: the share kept back covers a smaller harvest than expected. The more they deliver what they promised, the more they can sell in advance.</span></p>
         <div class="levels">
-            <div class="card level"><div class="name">Niveau 1 · Nouveau</div><div class="pct">50 % <small>au plus</small></div><p>Parcelle et culture vérifiées</p></div>
-            <div class="card level"><div class="name">Niveau 2 · Confirmé</div><div class="pct">70 % <small>au plus</small></div><p>Une livraison réussie</p></div>
-            <div class="card level"><div class="name">Niveau 3 · Fiable</div><div class="pct">80 % <small>au plus</small></div><p>Deux livraisons réussies, sans litige</p></div>
+            <div class="card level"><div class="name"><span class="fr">Niveau 1 · Nouveau</span><span class="en">Level 1 · New</span></div><div class="pct"><span class="fr">50 % <small>au plus</small></span><span class="en">50% <small>max</small></span></div><p><span class="fr">Parcelle et culture vérifiées</span><span class="en">Plot and crop verified</span></p></div>
+            <div class="card level"><div class="name"><span class="fr">Niveau 2 · Confirmé</span><span class="en">Level 2 · Confirmed</span></div><div class="pct"><span class="fr">70 % <small>au plus</small></span><span class="en">70% <small>max</small></span></div><p><span class="fr">Une livraison réussie</span><span class="en">One successful delivery</span></p></div>
+            <div class="card level"><div class="name"><span class="fr">Niveau 3 · Fiable</span><span class="en">Level 3 · Reliable</span></div><div class="pct"><span class="fr">80 % <small>au plus</small></span><span class="en">80% <small>max</small></span></div><p><span class="fr">Deux livraisons réussies, sans litige</span><span class="en">Two successful deliveries, no dispute</span></p></div>
         </div>
-        <p class="small">Part de la récolte estimée vendable d'avance. Valeurs proposées pour le pilote. Un aléa climatique constaté ne fait pas perdre de niveau.</p>
+        <p class="small"><span class="fr">Part de la récolte estimée vendable d'avance. Valeurs proposées pour le pilote. Un aléa climatique constaté ne fait pas perdre de niveau.</span><span class="en">Share of the estimated harvest that can be sold in advance. Values proposed for the pilot. A confirmed weather event does not cost a level.</span></p>
     </section>
 
     <section class="section" aria-labelledby="t-regles">
-        <h2 id="t-regles">Les règles de protection</h2>
-        <p class="lead">Chaque situation à risque a une règle connue d'avance, écrite dans le contrat.</p>
+        <h2 id="t-regles"><span class="fr">Les règles de protection</span><span class="en">Protection rules</span></h2>
+        <p class="lead"><span class="fr">Chaque situation à risque a une règle connue d'avance, écrite dans le contrat.</span><span class="en">Every risky situation has a rule known in advance, written into the contract.</span></p>
         <div class="rules">
-            <div class="rule"><b>L'acheteur annule</b><span>Le producteur garde l'avance.</span></div>
-            <div class="rule"><b>L'acheteur ne vient pas chercher la marchandise</b><span>Le producteur garde l'avance, et la plateforme cherche un autre acheteur.</span></div>
-            <div class="rule"><b>Le producteur ne livre pas, sans motif valable</b><span>Il rembourse l'avance et redescend au niveau 1.</span></div>
-            <div class="rule"><b>Aléa climatique constaté</b><span>Remboursement au prorata de ce qui n'est pas livré, sans pénalité, payable en plusieurs fois.</span></div>
-            <div class="rule"><b>Qualité non conforme</b><span>Prix réduit selon la grille du contrat, ou lot proposé à un autre acheteur.</span></div>
-            <div class="rule"><b>Désaccord</b><span>Contestation, médiation, puis décision, avec des délais fixés dans le contrat. Chaque étape reste dans le journal.</span></div>
+            <div class="rule"><b><span class="fr">L'acheteur annule</span><span class="en">The buyer cancels</span></b><span><span class="fr">Le producteur garde l'avance.</span><span class="en">The producer keeps the advance.</span></span></div>
+            <div class="rule"><b><span class="fr">L'acheteur ne vient pas chercher la marchandise</span><span class="en">The buyer does not collect the goods</span></b><span><span class="fr">Le producteur garde l'avance, et la plateforme cherche un autre acheteur.</span><span class="en">The producer keeps the advance, and the platform looks for another buyer.</span></span></div>
+            <div class="rule"><b><span class="fr">Le producteur ne livre pas, sans motif valable</span><span class="en">The producer does not deliver, with no valid reason</span></b><span><span class="fr">Il rembourse l'avance et redescend au niveau 1.</span><span class="en">They repay the advance and go back to level 1.</span></span></div>
+            <div class="rule"><b><span class="fr">Aléa climatique constaté</span><span class="en">Confirmed weather event</span></b><span><span class="fr">Remboursement au prorata de ce qui n'est pas livré, sans pénalité, payable en plusieurs fois.</span><span class="en">Pro-rata repayment of what is not delivered, with no penalty, payable in instalments.</span></span></div>
+            <div class="rule"><b><span class="fr">Qualité non conforme</span><span class="en">Quality not as agreed</span></b><span><span class="fr">Prix réduit selon la grille du contrat, ou lot proposé à un autre acheteur.</span><span class="en">Price reduced according to the contract's grid, or the lot offered to another buyer.</span></span></div>
+            <div class="rule"><b><span class="fr">Désaccord</span><span class="en">Disagreement</span></b><span><span class="fr">Contestation, médiation, puis décision, avec des délais fixés dans le contrat. Chaque étape reste dans le journal.</span><span class="en">Complaint, mediation, then decision, with deadlines set in the contract. Every step stays in the log.</span></span></div>
         </div>
-        <p class="small">La vente anticipée réduit le risque d'invendus. Elle ne supprime pas les risques climatiques, logistiques ou commerciaux.</p>
+        <p class="small"><span class="fr">La vente anticipée réduit le risque d'invendus. Elle ne supprime pas les risques climatiques, logistiques ou commerciaux.</span><span class="en">Pre-harvest sales reduce the risk of unsold produce. They do not remove weather, logistics or market risks.</span></p>
     </section>
 
     <section class="section" aria-labelledby="t-pi">
-        <h2 id="t-pi">Paiements : uniquement en Pi</h2>
+        <h2 id="t-pi"><span class="fr">Paiements : uniquement en Pi</span><span class="en">Payments: in Pi only</span></h2>
         <ul class="list">
-            <li><strong>Tout se paie en Pi</strong>, dans l'application, et les prix sont affichés en Pi.</li>
-            <li><strong>Reversement immédiat :</strong> l'avance (20 à 30 % proposés) et le solde sont reversés au producteur dès leur réception. L'application ne garde les Pi que le temps de les reverser.</li>
-            <li><strong>Compte Pi personnel :</strong> chaque producteur est payé sur son propre compte Pi. Le KYC se fait chez Pi : l'application ne demande jamais de KYC, ni la phrase de 24 mots.</li>
-            <li><strong>Pilote sur le Pi Testnet</strong>, avec des Pi de test.</li>
+            <li><span class="fr"><strong>Tout se paie en Pi</strong>, dans l'application, et les prix sont affichés en Pi.</span><span class="en"><strong>Everything is paid in Pi</strong>, in the app, and prices are shown in Pi.</span></li>
+            <li><span class="fr"><strong>Reversement immédiat :</strong> l'avance (20 à 30 % proposés) et le solde sont reversés au producteur dès leur réception. L'application ne garde les Pi que le temps de les reverser.</span><span class="en"><strong>Immediate pass-on:</strong> the advance (20 to 30% proposed) and the balance are passed on to the producer as soon as they arrive. The app holds the Pi only for the time it takes to pass them on.</span></li>
+            <li><span class="fr"><strong>Compte Pi personnel :</strong> chaque producteur est payé sur son propre compte Pi. Le KYC se fait chez Pi : l'application ne demande jamais de KYC, ni la phrase de 24 mots.</span><span class="en"><strong>Personal Pi account:</strong> each producer is paid into their own Pi account. KYC is done with Pi: the app never asks for KYC, nor for the 24-word passphrase.</span></li>
+            <li><span class="fr"><strong>Pilote sur le Pi Testnet</strong>, avec des Pi de test.</span><span class="en"><strong>Pilot on the Pi Testnet</strong>, with test Pi.</span></li>
         </ul>
     </section>
 
     <section class="section" aria-labelledby="t-cycle">
-        <h2 id="t-cycle">Le cycle de vie d'un contrat</h2>
-        <p class="lead">Chaque contrat passe par 10 statuts, et chaque changement est inscrit dans le journal. Il ne passe à « Payée » qu'après la livraison contrôlée.</p>
-        <div class="flow" aria-label="Statuts d'un contrat, dans l'ordre">
-            <span class="st">Brouillon</span><span class="ar" aria-hidden="true">→</span>
-            <span class="st">Vérification</span><span class="ar" aria-hidden="true">→</span>
-            <span class="st">Validée</span><span class="ar" aria-hidden="true">→</span>
-            <span class="st">En vente</span><span class="ar" aria-hidden="true">→</span>
-            <span class="st">Réservée</span><span class="ar" aria-hidden="true">→</span>
-            <span class="st">En culture</span><span class="ar" aria-hidden="true">→</span>
-            <span class="st">Collectée</span><span class="ar" aria-hidden="true">→</span>
-            <span class="st">Livrée</span><span class="ar" aria-hidden="true">→</span>
-            <span class="st paid">Payée</span><span class="ar" aria-hidden="true">→</span>
-            <span class="st">Clôturée</span>
+        <h2 id="t-cycle"><span class="fr">Le cycle de vie d'un contrat</span><span class="en">The life cycle of a contract</span></h2>
+        <p class="lead"><span class="fr">Chaque contrat passe par 10 statuts, et chaque changement est inscrit dans le journal. Il ne passe à « Payée » qu'après la livraison contrôlée.</span><span class="en">Each contract goes through 10 statuses, and every change is recorded in the log. It only becomes “Paid” after the checked delivery.</span></p>
+        <div class="flow">
+            <span class="st"><span class="fr">Brouillon</span><span class="en">Draft</span></span><span class="ar" aria-hidden="true">→</span>
+            <span class="st"><span class="fr">Vérification</span><span class="en">Verification</span></span><span class="ar" aria-hidden="true">→</span>
+            <span class="st"><span class="fr">Validée</span><span class="en">Approved</span></span><span class="ar" aria-hidden="true">→</span>
+            <span class="st"><span class="fr">En vente</span><span class="en">For sale</span></span><span class="ar" aria-hidden="true">→</span>
+            <span class="st"><span class="fr">Réservée</span><span class="en">Reserved</span></span><span class="ar" aria-hidden="true">→</span>
+            <span class="st"><span class="fr">En culture</span><span class="en">Growing</span></span><span class="ar" aria-hidden="true">→</span>
+            <span class="st"><span class="fr">Collectée</span><span class="en">Collected</span></span><span class="ar" aria-hidden="true">→</span>
+            <span class="st"><span class="fr">Livrée</span><span class="en">Delivered</span></span><span class="ar" aria-hidden="true">→</span>
+            <span class="st paid"><span class="fr">Payée</span><span class="en">Paid</span></span><span class="ar" aria-hidden="true">→</span>
+            <span class="st"><span class="fr">Clôturée</span><span class="en">Closed</span></span>
         </div>
         <div class="exits">
-            <b>Sorties possibles après la réservation</b>
-            <span class="st">Annulée</span><span class="st">Livraison partielle</span><span class="st">En litige</span>
+            <b><span class="fr">Sorties possibles après la réservation</span><span class="en">Possible exits after reservation</span></b>
+            <span class="st"><span class="fr">Annulée</span><span class="en">Cancelled</span></span><span class="st"><span class="fr">Livraison partielle</span><span class="en">Partial delivery</span></span><span class="st"><span class="fr">En litige</span><span class="en">In dispute</span></span>
         </div>
     </section>
 
     <section class="section" aria-labelledby="t-pilote">
-        <h2 id="t-pilote">Le pilote</h2>
-        <p class="lead">Une saison, dans une zone de Côte d'Ivoire, sur le Pi Testnet. Les nombres ci-dessous sont des objectifs de test : aucun partenaire n'est engagé à ce jour.</p>
+        <h2 id="t-pilote"><span class="fr">Le pilote</span><span class="en">The pilot</span></h2>
+        <p class="lead"><span class="fr">Une saison, dans une zone de Côte d'Ivoire, sur le Pi Testnet. Les nombres ci-dessous sont des objectifs de test : aucun partenaire n'est engagé à ce jour.</span><span class="en">One season, in one area of Côte d'Ivoire, on the Pi Testnet. The figures below are test targets: no partner is committed to date.</span></p>
         <ul class="list">
-            <li>30 producteurs, dont au moins 10 producteurs particuliers.</li>
-            <li>1 à 3 coopératives ou groupements, et 5 à 10 acheteurs professionnels.</li>
-            <li>Trois produits aux contraintes différentes : un produit stockable (maïs ou riz), un produit périssable (tomate) et un produit destiné à la transformation (manioc).</li>
-            <li>En fin de saison, on mesure la part vendue avant récolte, les pertes évitées, les contrats réalisés et le délai de paiement.</li>
+            <li><span class="fr">30 producteurs, dont au moins 10 producteurs particuliers.</span><span class="en">30 producers, including at least 10 producers on their own.</span></li>
+            <li><span class="fr">1 à 3 coopératives ou groupements, et 5 à 10 acheteurs professionnels.</span><span class="en">1 to 3 cooperatives or groups, and 5 to 10 professional buyers.</span></li>
+            <li><span class="fr">Trois produits aux contraintes différentes : un produit stockable (maïs ou riz), un produit périssable (tomate) et un produit destiné à la transformation (manioc).</span><span class="en">Three products with different constraints: a storable product (maize or rice), a perishable product (tomato) and a product for processing (cassava).</span></li>
+            <li><span class="fr">En fin de saison, on mesure la part vendue avant récolte, les pertes évitées, les contrats réalisés et le délai de paiement.</span><span class="en">At the end of the season, we measure the share sold before harvest, the losses avoided, the contracts completed and the payment time.</span></li>
         </ul>
     </section>
 
     <section class="section" aria-labelledby="t-vente">
-        <h2 id="t-vente">Une vente, pas un placement</h2>
-        <p class="lead">GTC AgroMarket organise une vente commerciale entre un producteur et un acheteur. Les contrats sont nominatifs, non revendables et sans promesse de rendement. Le modèle de contrat sera validé par un juriste avant tout lancement réel.</p>
+        <h2 id="t-vente"><span class="fr">Une vente, pas un placement</span><span class="en">A sale, not an investment</span></h2>
+        <p class="lead"><span class="fr">GTC AgroMarket organise une vente commerciale entre un producteur et un acheteur. Les contrats sont nominatifs, non revendables et sans promesse de rendement. Le modèle de contrat sera validé par un juriste avant tout lancement réel.</span><span class="en">GTC AgroMarket organises a commercial sale between a producer and a buyer. Contracts are in the parties' names, cannot be resold and carry no promise of returns. The contract template will be reviewed by a lawyer before any real launch.</span></p>
     </section>
 
     <div class="cta-row">
-        <a href="marketplace.html" class="btn-cta">Voir la démonstration du marché →</a>
-        <a href="pourquoi.html" class="btn-cta btn-ghost">Pourquoi GeoTerraChain QFS ? →</a>
+        <a href="marketplace.html" class="btn-cta"><span class="fr">Voir la démonstration du marché →</span><span class="en">See the market demo →</span></a>
+        <a href="pourquoi.html" class="btn-cta btn-ghost"><span class="fr">Pourquoi GeoTerraChain QFS ? →</span><span class="en">Why GeoTerraChain QFS? →</span></a>
     </div>
 
 </main>
 
 <footer>
-    <div class="copy">© 2026 GeoTerraChain QFS · Projet indépendant · Phase pilote</div>
+    <div class="copy"><span class="fr">© 2026 GeoTerraChain QFS · Projet indépendant · Phase pilote</span><span class="en">© 2026 GeoTerraChain QFS · Independent project · Pilot phase</span></div>
 </footer>
+
+<script>
+(function () {
+    var root = document.documentElement;
+    var TITRES = { fr: "GTC AgroMarket — Vendre sa récolte avant de la récolter", en: "GTC AgroMarket — Sell your harvest before harvesting it" };
+    function setLang(l) {
+        l = l === "en" ? "en" : "fr";
+        root.setAttribute("data-lang", l); root.lang = l; document.title = TITRES[l];
+        document.querySelectorAll(".lang button").forEach(function (b) {
+            var on = b.getAttribute("data-l") === l;
+            b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+    }
+    document.querySelectorAll(".lang button").forEach(function (b) {
+        b.addEventListener("click", function () {
+            var l = b.getAttribute("data-l");
+            try { localStorage.setItem("gtcLang", l); } catch (e) {}
+            setLang(l);
+        });
+    });
+    setLang(root.getAttribute("data-lang"));
+})();
+</script>
 
 </body>
 </html>
