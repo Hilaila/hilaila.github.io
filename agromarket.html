@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTC AgroMarket — Vendre sa récolte avant de la récolter</title>
+<meta name="description" content="GTC AgroMarket, module en conception de GeoTerraChain QFS : tout producteur, en coopérative ou particulier, vend sa récolte avant de la récolter. Paiements en Pi uniquement. Phase pilote.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GeoTerraChain QFS">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="GTC AgroMarket — Vendre sa récolte avant de la récolter">
+<meta property="og:description" content="Module en conception : tout producteur, en coopérative ou particulier, vend sa récolte avant de la récolter. Paiements en Pi uniquement. Phase pilote.">
+<meta property="og:image" content="https://hilaila.github.io/videos/apercu-lien.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo GeoTerraChain QFS — Notre Terre · Notre Richesse">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GTC AgroMarket — Vendre sa récolte avant de la récolter">
+<meta name="twitter:description" content="Module en conception : tout producteur, en coopérative ou particulier, vend sa récolte avant de la récolter. Paiements en Pi uniquement. Phase pilote.">
+<meta name="twitter:image" content="https://hilaila.github.io/videos/apercu-lien.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #050505;
+    --gold: #d9a441;
+    --gold-light: #f3ca6c;
+    --gold-dark: #8d6720;
+    --white: #f7f7f7;
+    --muted: #9b9b9b;
+    --text: #cfcfcf;
+    --green: #32d583;
+    --blue: #5aa7ff;
+    --border: rgba(217,164,65,.25);
+    --border-soft: rgba(255,255,255,.08);
+    --radius: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% -10%, rgba(217,164,65,.13), transparent 45%), linear-gradient(180deg, #050505 0%, #0a0a0a 100%);
+    color: var(--white);
+    font-family: Inter, Arial, sans-serif;
+    line-height: 1.5;
+}
+.wrap { width: 100%; max-width: 1000px; margin: auto; padding: 0 18px 60px; }
+
+header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(5,5,5,.9); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-soft);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 18px; max-width: 1100px; margin: auto; }
+.nav-links { display: none; gap: 20px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.nav-links a { color: var(--muted); text-decoration: none; }
+.nav-links a:hover { color: var(--gold-light); }
+@media (min-width: 900px) { .nav-links { display: flex; } }
+.logo-row img { height: 38px; width: auto; }
+.back-home { font-size: 11px; font-weight: 700; color: var(--muted); text-decoration: none; border: 1px solid rgba(255,255,255,.1); padding: 8px 12px; border-radius: 10px; white-space: nowrap; }
+.back-home:hover { color: var(--gold-light); border-color: var(--border); }
+
+.hero-intro { padding: 56px 0 24px; text-align: center; }
+.hero-intro .eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #B08A2E; font-weight: 800; }
+.hero-intro h1 { font-size: clamp(30px, 6vw, 46px); font-weight: 900; margin-top: 12px; letter-spacing: -1px; }
+.hero-intro .tag { max-width: 640px; margin: 16px auto 0; color: var(--gold-light); font-size: 17px; line-height: 1.6; font-weight: 700; }
+.hero-intro p { max-width: 640px; margin: 14px auto 0; color: var(--text); font-size: 14px; line-height: 1.8; }
+
+.pilot-note {
+    margin: 22px auto 0; max-width: 760px; padding: 14px 16px; border-radius: 12px;
+    border: 1px solid var(--border); background: rgba(217,164,65,.05);
+    font-size: 12.5px; color: #eacb83; line-height: 1.7;
+}
+
+.section { margin-top: 52px; }
+.section h2 { font-size: 21px; font-weight: 800; letter-spacing: -.3px; margin-bottom: 10px; }
+.section .lead { color: var(--text); font-size: 14px; line-height: 1.8; max-width: 760px; }
+.section .lead + .lead { margin-top: 10px; }
+.small { font-size: 12px; color: var(--muted); line-height: 1.7; margin-top: 12px; }
+
+.card {
+    border: 1px solid var(--border-soft); border-radius: var(--radius);
+    background: linear-gradient(145deg, rgba(25,25,25,.92), rgba(11,11,11,.92));
+    padding: 20px;
+}
+
+.stats { display: grid; gap: 14px; margin-top: 18px; }
+@media (min-width: 720px) { .stats { grid-template-columns: 1fr 1fr; } }
+.stat .num { font-size: 40px; font-weight: 900; color: var(--gold-light); letter-spacing: -1px; line-height: 1.1; }
+.stat p { color: var(--text); font-size: 13.5px; line-height: 1.7; margin-top: 8px; }
+.stat .src { font-size: 11.5px; color: var(--muted); margin-top: 10px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chip { font-size: 12.5px; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: rgba(217,164,65,.06); color: var(--gold-light); }
+
+.steps { list-style: none; display: grid; gap: 12px; margin-top: 18px; counter-reset: etape; }
+@media (min-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+.steps li { counter-increment: etape; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+.steps li::before {
+    content: counter(etape); width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 900; font-size: 15px;
+    color: #080808; background: linear-gradient(135deg, var(--gold-light), var(--gold));
+}
+.who { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--blue); }
+.steps h3 { font-size: 15px; font-weight: 800; margin-top: 2px; }
+.steps p { color: var(--text); font-size: 13px; line-height: 1.7; margin-top: 4px; }
+
+.paths { display: grid; gap: 14px; margin-top: 18px; }
+@media (min-width: 760px) { .paths { grid-template-columns: 1fr 1fr; } }
+.paths h3 { font-size: 16px; font-weight: 800; color: var(--gold-light); margin-bottom: 12px; }
+.paths dl { display: grid; gap: 10px; }
+.paths dt { font-size: 11px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); }
+.paths dd { font-size: 13.5px; color: var(--white); line-height: 1.6; }
+
+.levels { display: grid; gap: 12px; margin-top: 18px; }
+@media (min-width: 720px) { .levels { grid-template-columns: repeat(3, 1fr); } }
+.level .name { font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.level .pct { font-size: 30px; font-weight: 900; color: var(--gold-light); margin-top: 6px; }
+.level .pct small { font-size: 13px; font-weight: 700; color: var(--text); }
+.level p { font-size: 13px; color: var(--text); margin-top: 6px; line-height: 1.6; }
+
+.rules { display: grid; gap: 10px; margin-top: 18px; }
+.rule { display: grid; gap: 4px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border-soft); background: rgba(255,255,255,.02); }
+@media (min-width: 720px) { .rule { grid-template-columns: 260px 1fr; gap: 16px; } }
+.rule b { font-size: 13.5px; color: var(--white); }
+.rule span { font-size: 13.5px; color: var(--text); line-height: 1.6; }
+
+.list { list-style: none; display: grid; gap: 10px; margin-top: 16px; max-width: 760px; }
+.list li { position: relative; padding-left: 22px; color: var(--text); font-size: 13.5px; line-height: 1.7; }
+.list li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.list li strong { color: var(--white); }
+
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+.flow .st { font-size: 12.5px; font-weight: 700; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: rgba(217,164,65,.06); color: var(--gold-light); }
+.flow .st.paid { color: #080808; background: linear-gradient(135deg, var(--gold-light), var(--gold)); border-color: var(--gold); }
+.flow .ar { color: var(--muted); font-weight: 700; }
+.exits { margin-top: 16px; padding: 14px 16px; border-radius: 12px; border: 1px dashed rgba(255,255,255,.18); }
+.exits b { display: block; font-size: 12.5px; color: var(--white); margin-bottom: 8px; }
+.exits .st { display: inline-block; margin: 0 6px 6px 0; font-size: 12.5px; font-weight: 700; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border-soft); color: var(--text); }
+
+.cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; text-align: center; margin-top: 56px; }
+.btn-cta { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; padding: 14px 24px; border-radius: 12px; text-decoration: none; background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #080808; }
+.btn-cta.btn-ghost { background: transparent; color: var(--gold-light); border: 1px solid var(--border); }
+
+footer { border-top: 1px solid var(--border-soft); padding: 30px 0; margin-top: 40px; text-align: center; }
+footer .copy { font-size: 10.5px; color: #8A8A8A; }
+</style>
+<style id="gtc-moins-animations">/* Réglage « réduire les animations » du téléphone respecté */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
+</style>
+<script src="reseau.js"></script>
+<script src="clavier.js" defer></script>
+<script src="navigation.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <div class="nav">
+        <a href="index.html" class="logo-row"><img src="logo-160.webp" alt="GeoTerraChain QFS"></a>
+        <nav class="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="index.html#actifs">Explorer</a>
+            <a href="investissement.html">Investir</a>
+            <a href="tokenisation.html">Tokeniser</a>
+            <a href="marketplace.html">Marché</a>
+            <a href="guide-aide-geoterrachain-qfs.html">Guide &amp; Aide</a>
+            <a href="pioneer.html">Mon espace</a>
+        </nav>
+        <a href="index.html" class="back-home">← Accueil</a>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <div class="hero-intro">
+        <div class="eyebrow">Module en conception · Phase pilote</div>
+        <h1>GTC AgroMarket</h1>
+        <p class="tag">Vendre sa récolte avant de la récolter, pour qu'elle ne pourrisse plus au bord du champ faute d'acheteur.</p>
+        <p>Le module s'adresse à tout producteur : membre d'une coopérative ou producteur particulier, même avec un demi-hectare.</p>
+        <div class="pilot-note">⚠️ Module en conception : il n'est pas encore disponible dans l'application. Le pilote se fera sur le Pi Testnet, avec des Pi de test : aucun Pi réel n'y sera engagé.</div>
+    </div>
+
+    <section class="section" aria-labelledby="t-constat">
+        <h2 id="t-constat">Le constat</h2>
+        <div class="stats">
+            <div class="card stat">
+                <div class="num">23 %</div>
+                <p>de la nourriture est perdue entre la récolte et la vente au détail en Afrique subsaharienne, le taux le plus élevé au monde.</p>
+                <div class="src">Source : FAO, indicateur des pertes alimentaires, 2023.</div>
+            </div>
+            <div class="card stat">
+                <div class="num">50 %</div>
+                <p>de pertes pour les fruits et légumes dans les exploitations d'Afrique subsaharienne, et 18 % pour les céréales et légumineuses.</p>
+                <div class="src">Source : FAO, chiffres cités par ONU Info, 2020.</div>
+            </div>
+        </div>
+        <p class="lead" style="margin-top:16px">Une récolte mûre sans acheteur au bon moment fait partie de ces pertes. C'est le problème que GTC AgroMarket veut résoudre.</p>
+    </section>
+
+    <section class="section" aria-labelledby="t-principe">
+        <h2 id="t-principe">Le principe</h2>
+        <p class="lead">Organiser le marché avant la production, au lieu de produire puis chercher à vendre. L'acheteur réserve une part de la récolte prévue et verse une avance. La livraison contrôlée au point de collecte déclenche le paiement du solde.</p>
+        <p class="lead">Les acheteurs visés consomment ou transforment : rizeries, grossistes, cantines scolaires, transformateurs, exportateurs, et familles de la diaspora pour leur consommation.</p>
+        <div class="chips" aria-label="Cinq garanties">
+            <span class="chip">Parcelle vérifiée</span>
+            <span class="chip">Contrat écrit</span>
+            <span class="chip">Avance versée</span>
+            <span class="chip">Contrôle à la livraison</span>
+            <span class="chip">Traçabilité de chaque sac</span>
+        </div>
+        <p class="small">Cinq garanties qu'un simple site d'annonces n'offre pas.</p>
+    </section>
+
+    <section class="section" aria-labelledby="t-parcours">
+        <h2 id="t-parcours">Le parcours en 8 étapes</h2>
+        <ol class="steps">
+            <li><div><span class="who">Producteur</span><h3>S'inscrire et enregistrer sa parcelle</h3><p>Connexion avec Pi, point GPS pris sur place et photos datées. Le point GPS reste privé.</p></div></li>
+            <li><div><span class="who">Producteur</span><h3>Déclarer sa culture</h3><p>Culture, superficie, date de semis, rendement prévu et période de récolte, vérifiés par un agent de terrain ou la coopérative.</p></div></li>
+            <li><div><span class="who">Producteur</span><h3>Publier son offre</h3><p>Quantité, qualité, prix, date et lieu de livraison. La quantité vendable dépend de son niveau de confiance.</p></div></li>
+            <li><div><span class="who">Acheteur</span><h3>Réserver et verser l'avance</h3><p>L'avance est reversée tout de suite au producteur, qui achète ses semences et ses engrais.</p></div></li>
+            <li><div><span class="who">Agent de terrain</span><h3>Suivre la culture</h3><p>Trois visites avec photos : au semis, à mi-parcours et avant la récolte.</p></div></li>
+            <li><div><span class="who">Point de collecte</span><h3>Réceptionner la récolte</h3><p>Pesée, contrôle de la qualité et QR code sur chaque sac.</p></div></li>
+            <li><div><span class="who">Acheteur</span><h3>Payer le solde</h3><p>La marchandise lui est remise une fois le paiement confirmé, et le solde est reversé aussitôt au producteur.</p></div></li>
+            <li><div><span class="who">GeoTerraChain QFS</span><h3>Clôturer le contrat</h3><p>L'historique du producteur est mis à jour et son niveau de confiance ajusté.</p></div></li>
+        </ol>
+    </section>
+
+    <section class="section" aria-labelledby="t-deux">
+        <h2 id="t-deux">En coopérative ou producteur particulier</h2>
+        <p class="lead">Un producteur seul accède au même marché qu'un membre de coopérative. Chaque rôle de la coopérative a un remplaçant.</p>
+        <div class="paths">
+            <div class="card">
+                <h3>Producteur en coopérative</h3>
+                <dl>
+                    <div><dt>Vérification</dt><dd>La coopérative et son technicien</dd></div>
+                    <div><dt>Regroupement des volumes</dt><dd>La coopérative regroupe ses membres</dd></div>
+                    <div><dt>Livraison manquante</dt><dd>Complétée par les autres membres</dd></div>
+                    <div><dt>Point de collecte</dt><dd>Le magasin de la coopérative</dd></div>
+                    <div><dt>Litige</dt><dd>La coopérative, puis GeoTerraChain QFS</dd></div>
+                </dl>
+            </div>
+            <div class="card">
+                <h3>Producteur particulier</h3>
+                <dl>
+                    <div><dt>Vérification</dt><dd>Un agent de terrain agréé, contrôlé par des visites surprises</dd></div>
+                    <div><dt>Regroupement des volumes</dt><dd>Un lot commun formé par la plateforme : même culture, même zone, même période de récolte</dd></div>
+                    <div><dt>Livraison manquante</dt><dd>Complétée par les membres du lot qui ont un surplus</dd></div>
+                    <div><dt>Point de collecte</dt><dd>Magasin de village, entrepôt d'un commerçant ou camion de l'acheteur</dd></div>
+                    <div><dt>Litige</dt><dd>L'agent de terrain, puis GeoTerraChain QFS</dd></div>
+                </dl>
+            </div>
+        </div>
+        <p class="lead" style="margin-top:16px">Le regroupement ne mélange jamais les propriétés ni les paiements : chaque producteur garde son contrat et reçoit son paiement sur son propre compte Pi.</p>
+        <p class="lead">On vérifie le droit de cultiver la parcelle, pas la propriété du terrain. Un locataire ou un exploitant en droit coutumier peut donc vendre sa récolte.</p>
+    </section>
+
+    <section class="section" aria-labelledby="t-niveaux">
+        <h2 id="t-niveaux">Les niveaux de confiance</h2>
+        <p class="lead">Un producteur ne prévend jamais toute sa récolte estimée : la part gardée couvre une récolte plus faible que prévu. Plus il livre ce qu'il a promis, plus il peut vendre d'avance.</p>
+        <div class="levels">
+            <div class="card level"><div class="name">Niveau 1 · Nouveau</div><div class="pct">50 % <small>au plus</small></div><p>Parcelle et culture vérifiées</p></div>
+            <div class="card level"><div class="name">Niveau 2 · Confirmé</div><div class="pct">70 % <small>au plus</small></div><p>Une livraison réussie</p></div>
+            <div class="card level"><div class="name">Niveau 3 · Fiable</div><div class="pct">80 % <small>au plus</small></div><p>Deux livraisons réussies, sans litige</p></div>
+        </div>
+        <p class="small">Part de la récolte estimée vendable d'avance. Valeurs proposées pour le pilote. Un aléa climatique constaté ne fait pas perdre de niveau.</p>
+    </section>
+
+    <section class="section" aria-labelledby="t-regles">
+        <h2 id="t-regles">Les règles de protection</h2>
+        <p class="lead">Chaque situation à risque a une règle connue d'avance, écrite dans le contrat.</p>
+        <div class="rules">
+            <div class="rule"><b>L'acheteur annule</b><span>Le producteur garde l'avance.</span></div>
+            <div class="rule"><b>L'acheteur ne vient pas chercher la marchandise</b><span>Le producteur garde l'avance, et la plateforme cherche un autre acheteur.</span></div>
+            <div class="rule"><b>Le producteur ne livre pas, sans motif valable</b><span>Il rembourse l'avance et redescend au niveau 1.</span></div>
+            <div class="rule"><b>Aléa climatique constaté</b><span>Remboursement au prorata de ce qui n'est pas livré, sans pénalité, payable en plusieurs fois.</span></div>
+            <div class="rule"><b>Qualité non conforme</b><span>Prix réduit selon la grille du contrat, ou lot proposé à un autre acheteur.</span></div>
+            <div class="rule"><b>Désaccord</b><span>Contestation, médiation, puis décision, avec des délais fixés dans le contrat. Chaque étape reste dans le journal.</span></div>
+        </div>
+        <p class="small">La vente anticipée réduit le risque d'invendus. Elle ne supprime pas les risques climatiques, logistiques ou commerciaux.</p>
+    </section>
+
+    <section class="section" aria-labelledby="t-pi">
+        <h2 id="t-pi">Paiements : uniquement en Pi</h2>
+        <ul class="list">
+            <li><strong>Tout se paie en Pi</strong>, dans l'application, et les prix sont affichés en Pi.</li>
+            <li><strong>Reversement immédiat :</strong> l'avance (20 à 30 % proposés) et le solde sont reversés au producteur dès leur réception. L'application ne garde les Pi que le temps de les reverser.</li>
+            <li><strong>Compte Pi personnel :</strong> chaque producteur est payé sur son propre compte Pi. Le KYC se fait chez Pi : l'application ne demande jamais de KYC, ni la phrase de 24 mots.</li>
+            <li><strong>Pilote sur le Pi Testnet</strong>, avec des Pi de test.</li>
+        </ul>
+    </section>
+
+    <section class="section" aria-labelledby="t-cycle">
+        <h2 id="t-cycle">Le cycle de vie d'un contrat</h2>
+        <p class="lead">Chaque contrat passe par 10 statuts, et chaque changement est inscrit dans le journal. Il ne passe à « Payée » qu'après la livraison contrôlée.</p>
+        <div class="flow" aria-label="Statuts d'un contrat, dans l'ordre">
+            <span class="st">Brouillon</span><span class="ar" aria-hidden="true">→</span>
+            <span class="st">Vérification</span><span class="ar" aria-hidden="true">→</span>
+            <span class="st">Validée</span><span class="ar" aria-hidden="true">→</span>
+            <span class="st">En vente</span><span class="ar" aria-hidden="true">→</span>
+            <span class="st">Réservée</span><span class="ar" aria-hidden="true">→</span>
+            <span class="st">En culture</span><span class="ar" aria-hidden="true">→</span>
+            <span class="st">Collectée</span><span class="ar" aria-hidden="true">→</span>
+            <span class="st">Livrée</span><span class="ar" aria-hidden="true">→</span>
+            <span class="st paid">Payée</span><span class="ar" aria-hidden="true">→</span>
+            <span class="st">Clôturée</span>
+        </div>
+        <div class="exits">
+            <b>Sorties possibles après la réservation</b>
+            <span class="st">Annulée</span><span class="st">Livraison partielle</span><span class="st">En litige</span>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="t-pilote">
+        <h2 id="t-pilote">Le pilote</h2>
+        <p class="lead">Une saison, dans une zone de Côte d'Ivoire, sur le Pi Testnet. Les nombres ci-dessous sont des objectifs de test : aucun partenaire n'est engagé à ce jour.</p>
+        <ul class="list">
+            <li>30 producteurs, dont au moins 10 producteurs particuliers.</li>
+            <li>1 à 3 coopératives ou groupements, et 5 à 10 acheteurs professionnels.</li>
+            <li>Trois produits aux contraintes différentes : un produit stockable (maïs ou riz), un produit périssable (tomate) et un produit destiné à la transformation (manioc).</li>
+            <li>En fin de saison, on mesure la part vendue avant récolte, les pertes évitées, les contrats réalisés et le délai de paiement.</li>
+        </ul>
+    </section>
+
+    <section class="section" aria-labelledby="t-vente">
+        <h2 id="t-vente">Une vente, pas un placement</h2>
+        <p class="lead">GTC AgroMarket organise une vente commerciale entre un producteur et un acheteur. Les contrats sont nominatifs, non revendables et sans promesse de rendement. Le modèle de contrat sera validé par un juriste avant tout lancement réel.</p>
+    </section>
+
+    <div class="cta-row">
+        <a href="marketplace.html" class="btn-cta">Voir la démonstration du marché →</a>
+        <a href="pourquoi.html" class="btn-cta btn-ghost">Pourquoi GeoTerraChain QFS ? →</a>
+    </div>
+
+</main>
+
+<footer>
+    <div class="copy">© 2026 GeoTerraChain QFS · Projet indépendant · Phase pilote</div>
+</footer>
+
+</body>
+</html>

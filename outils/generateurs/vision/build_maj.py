@@ -28,6 +28,14 @@ TAGS = {
 
 # (date ISO, date FR, date EN, [(tag, texte FR, texte EN), …]) — du plus récent au plus ancien
 ENTRIES = [
+  ("2026-12-20", "20 décembre 2026", "20 December 2026", [
+    ("contenu", "Nouvelle page « GTC AgroMarket » (module en conception) : comment tout producteur, membre d'une coopérative ou producteur particulier, pourra vendre sa récolte avant de la récolter, avec un contrat écrit, une avance et un contrôle à la livraison. Paiements prévus uniquement en Pi ; pilote sur le Pi Testnet, avec des Pi de test. Le module n'est pas encore disponible dans l'application.",
+                "New “GTC AgroMarket” page (module in design): how any producer, whether a cooperative member or on their own, will be able to sell their harvest before harvesting it, with a written contract, an advance payment and a check at delivery. Payments planned in Pi only; pilot on the Pi Testnet, with test Pi. The module is not yet available in the app."),
+  ]),
+  ("2026-12-12", "12 décembre 2026", "12 December 2026", [
+    ("app", "Paiement pilote sur l'adresse principale (application Mainnet) : les textes précisent qu'il aboutira dès que le portefeuille multisignature de l'application sera approuvé par la Core Team de Pi et connecté. La demande est en cours d'examen chez Pi ; les paiements restent ouverts.",
+            "Pilot payment on the main address (Mainnet app): the texts now state that it will go through as soon as the app's multisig wallet is approved by the Pi Core Team and connected. The application is under review at Pi; payments remain open."),
+  ]),
   ("2026-12-08", "8 décembre 2026", "8 December 2026", [
     ("app", "Paiements Pi rouverts sur l'adresse principale (application Mainnet), à la demande de la fondatrice, après une pause commencée le 28 octobre 2026 : le paiement pilote de 0,001 π se fait en Pi réels, uniquement en Pi, après confirmation dans le Pi Wallet. Aucun jeton GTCπ n'est émis depuis cette adresse.",
             "Pi payments reopened on the main address (Mainnet app), at the founder's request, after a pause that began on 28 October 2026: the 0.001 π pilot payment is made in real Pi, in Pi only, after confirmation in the Pi Wallet. No GTCπ token is issued from this address."),

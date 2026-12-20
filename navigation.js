@@ -21,6 +21,7 @@
     { g: "app", f: "pool-gtcp.html", fr: "Pool GTCπ (Pi Testnet)", en: "GTCπ pool (Pi Testnet)", testnet: true },
     { g: "savoir", f: "pourquoi.html", fr: "Pourquoi GeoTerraChain QFS ?", en: "Why GeoTerraChain QFS?" },
     { g: "savoir", f: "vision-geoterrachain-qfs-premium-v2.html", fr: "Vision 2026", en: "Vision 2026" },
+    { g: "savoir", f: "agromarket.html", fr: "GTC AgroMarket : vendre avant la récolte (en conception)", en: "GTC AgroMarket: selling before harvest (in design)" },
     { g: "savoir", f: "litepaper.html", fr: "Litepaper investisseurs", en: "Investor litepaper" },
     { g: "savoir", f: "guide.html", fr: "Guide de tokenisation (7 étapes)", en: "Tokenisation guide (7 steps)" },
     { g: "savoir", f: "guide-aide-geoterrachain-qfs.html", fr: "Guide & Aide (questions, assistant)", en: "Help & FAQ (questions, assistant)" },
