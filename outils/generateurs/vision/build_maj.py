@@ -33,6 +33,10 @@ ENTRIES = [
                 "“GTCπ verification” page: the Pi Testnet becomes the reference network for the GTCπ test token, with its issuer address; the Stellar Testnet issuer becomes the historical issuer. “Maximum supply” becomes “Planned supply”: 3,141,592 GTCπ, issuer not locked."),
     ("app", "Burn de 0,5 % désormais exécuté sur le réseau : chaque nouvelle émission du jeton de test renvoie 0,5 % à l'émetteur dans la même transaction, ce qui détruit ces jetons. Les émissions antérieures n'en comportaient pas.",
             "0.5% burn now executed on the network: each new issuance of the test token sends 0.5% back to the issuer in the same transaction, which destroys those tokens. Earlier issuances did not include it."),
+    ("contenu", "Page « Le film » : le spot de 30 s et le film de 2 min, en français et en anglais, montrent désormais la page d'accueil actuelle, dans la langue de chaque version, avec l'écran de chargement réel. Le carton « Chaque dossier est vérifié avant toute tokenisation » devient « Chaque dossier est enregistré et daté avant toute tokenisation », ce que l'application fait aujourd'hui.",
+                "“The film” page: the 30 s spot and the 2 min film, in French and English, now show the current home page, in each version's language, with the real loading screen. The card “Every case is verified before any tokenization” becomes “Every case is recorded and dated before any tokenization”, which is what the app does today."),
+    ("app", "Accueil : le message de bienvenue après la connexion Pi s'affiche sur une seule ligne.",
+            "Home page: the welcome message after Pi sign-in now fits on one line."),
   ]),
   ("2026-12-20", "20 décembre 2026", "20 December 2026", [
     ("contenu", "Nouvelle page « GTC AgroMarket » (module en conception), en français et en anglais : comment tout producteur, membre d'une coopérative ou producteur particulier, pourra vendre sa récolte avant de la récolter, avec un contrat écrit, une avance et un contrôle à la livraison. Paiements prévus uniquement en Pi ; pilote sur le Pi Testnet, avec des Pi de test. Le module n'est pas encore disponible dans l'application.",
