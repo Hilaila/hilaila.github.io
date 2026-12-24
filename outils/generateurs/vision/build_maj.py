@@ -28,6 +28,12 @@ TAGS = {
 
 # (date ISO, date FR, date EN, [(tag, texte FR, texte EN), …]) — du plus récent au plus ancien
 ENTRIES = [
+  ("2026-12-24", "24 décembre 2026", "24 December 2026", [
+    ("contenu", "Page « Vérification GTCπ » : le Pi Testnet devient le réseau de référence du jeton de test GTCπ, avec l'adresse de son émetteur ; l'émetteur de Stellar Testnet devient l'émetteur historique. « Offre maximale » devient « Offre prévue » : 3 141 592 GTCπ, émetteur non verrouillé.",
+                "“GTCπ verification” page: the Pi Testnet becomes the reference network for the GTCπ test token, with its issuer address; the Stellar Testnet issuer becomes the historical issuer. “Maximum supply” becomes “Planned supply”: 3,141,592 GTCπ, issuer not locked."),
+    ("app", "Burn de 0,5 % désormais exécuté sur le réseau : chaque nouvelle émission du jeton de test renvoie 0,5 % à l'émetteur dans la même transaction, ce qui détruit ces jetons. Les émissions antérieures n'en comportaient pas.",
+            "0.5% burn now executed on the network: each new issuance of the test token sends 0.5% back to the issuer in the same transaction, which destroys those tokens. Earlier issuances did not include it."),
+  ]),
   ("2026-12-20", "20 décembre 2026", "20 December 2026", [
     ("contenu", "Nouvelle page « GTC AgroMarket » (module en conception), en français et en anglais : comment tout producteur, membre d'une coopérative ou producteur particulier, pourra vendre sa récolte avant de la récolter, avec un contrat écrit, une avance et un contrôle à la livraison. Paiements prévus uniquement en Pi ; pilote sur le Pi Testnet, avec des Pi de test. Le module n'est pas encore disponible dans l'application.",
                 "New “GTC AgroMarket” page (module in design), in French and English: how any producer, whether a cooperative member or on their own, will be able to sell their harvest before harvesting it, with a written contract, an advance payment and a check at delivery. Payments planned in Pi only; pilot on the Pi Testnet, with test Pi. The module is not yet available in the app."),
