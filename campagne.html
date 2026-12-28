@@ -29,7 +29,7 @@
       back: "← Accueil",
       eyebrow: "Campagne Pioneers · Phase pilote",
       h1: "Notre Terre, <em>Notre Richesse</em>",
-      lead: "Deux vidéos pour découvrir GeoTerraChain QFS et nous aider à l'améliorer : un spot de 30 secondes et un film de 2 minutes.",
+      lead: "Quatre vidéos pour découvrir GeoTerraChain QFS et nous aider à l'améliorer : un spot de 30 secondes, un film de 2 minutes et deux films sur GTC AgroMarket.",
       vf: "Vidéos en français, sous-titrées. Version anglaise : touche EN en haut.",
       spot_h: "Le spot",
       spot_d: "30 secondes · idéal pour les statuts",
@@ -37,6 +37,8 @@
       film_d: "2 minutes · Awa, Koffi et Yao",
       agro_h: "Le film GTC AgroMarket",
       agro_d: "2 min 30 · vendre sa récolte avant de la récolter · module en conception",
+      afc_h: "L'Afrique agricole connectée",
+      afc_d: "2 min 25 · GTC AgroMarket, de la terre au marché · module en conception",
       dl: "⤓ Télécharger (MP4)",
       share: "📤 Partager la page",
       copy_link: "🔗 Copier le lien",
@@ -55,7 +57,7 @@
       safe_h: "Sécurité",
       safe: "Ne partage jamais ta phrase secrète de 24 mots. GeoTerraChain QFS ne te la demandera jamais, ni ici, ni par message.",
       note: "Projet indépendant · Phase pilote. La technologie ne remplace ni les documents légaux ni les autorités compétentes.",
-      credits: "Personnages fictifs · Voix de synthèse : Piper (jeu de données SIWIS, CC BY 4.0) · Musique originale · Écrans réels de l'application avec des données d'exemple fictives.",
+      credits: "Personnages fictifs · Voix de synthèse : Piper (jeu de données SIWIS, CC BY 4.0) · Musique originale · Écrans réels de l'application avec des données d'exemple fictives. Film « L'Afrique agricole connectée » : images générées par IA, écran de l'application présenté en maquette.",
       foot: "GeoTerraChain QFS · Notre Terre · Notre Richesse",
       ticker: "CAMPAGNE PIONEERS · PI NETWORK · <span>PHASE PILOTE</span> · NOTRE TERRE · NOTRE RICHESSE · PROJET INDÉPENDANT ·&nbsp; CAMPAGNE PIONEERS · PI NETWORK · <span>PHASE PILOTE</span> · NOTRE TERRE · NOTRE RICHESSE · PROJET INDÉPENDANT ·&nbsp;"
     },
@@ -65,7 +67,7 @@
       back: "← Home",
       eyebrow: "Pioneers campaign · Pilot phase",
       h1: "Our Land, <em>Our Wealth</em>",
-      lead: "Two videos to discover GeoTerraChain QFS and help us improve it: a 30-second spot and a 2-minute film.",
+      lead: "Four videos to discover GeoTerraChain QFS and help us improve it: a 30-second spot, a 2-minute film and two films about GTC AgroMarket.",
       vf: "Videos in English, with subtitles. French version: tap FR at the top.",
       spot_h: "The spot",
       spot_d: "30 seconds · made for status updates",
@@ -73,6 +75,8 @@
       film_d: "2 minutes · Awa, Koffi and Yao",
       agro_h: "The GTC AgroMarket film",
       agro_d: "2 min 30 · in French · selling the harvest before harvesting it · module in design",
+      afc_h: "Connected African agriculture",
+      afc_d: "2 min 25 · in French · GTC AgroMarket, from land to market · module in design",
       dl: "⤓ Download (MP4)",
       share: "📤 Share this page",
       copy_link: "🔗 Copy link",
@@ -91,7 +95,7 @@
       safe_h: "Security",
       safe: "Never share your 24-word secret phrase. GeoTerraChain QFS will never ask for it, here or by message.",
       note: "Independent project · Pilot phase. Technology does not replace legal documents or the competent authorities.",
-      credits: "Fictional characters · Synthetic voices: Piper (LibriTTS dataset, CC BY 4.0) · Original music · Real app screens (in French) with fictitious sample data.",
+      credits: "Fictional characters · Synthetic voices: Piper (LibriTTS dataset, CC BY 4.0) · Original music · Real app screens (in French) with fictitious sample data. “Connected African agriculture” film: AI-generated images, app screen shown as a mockup.",
       foot: "GeoTerraChain QFS · Our Land · Our Wealth",
       ticker: "PIONEERS CAMPAIGN · PI NETWORK · <span>PILOT PHASE</span> · OUR LAND · OUR WEALTH · INDEPENDENT PROJECT ·&nbsp; PIONEERS CAMPAIGN · PI NETWORK · <span>PILOT PHASE</span> · OUR LAND · OUR WEALTH · INDEPENDENT PROJECT ·&nbsp;"
     }
@@ -171,6 +175,8 @@
   .film { margin-bottom:0; }
   .film .player { margin:14px auto 0; width:100%; max-width:340px; aspect-ratio:9/16; border-radius:22px; overflow:hidden; background:#05050a; border:1px solid rgba(232,200,114,.35); box-shadow:0 0 0 4px rgba(0,0,8,.6), 0 18px 50px rgba(0,0,0,.55), 0 0 36px rgba(201,168,76,.18); }
   .film video { display:block; width:100%; height:100%; object-fit:cover; background:#05050a; }
+  .film.large .player { max-width:720px; aspect-ratio:16/9; border-radius:18px; }
+  @media (min-width:760px) { .film.large { grid-column:1 / -1; } }
   .row { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:14px; }
 
   .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 16px; border-radius:999px; border:1px solid var(--line); background:var(--glass); color:var(--text); font:700 14px 'Space Grotesk', system-ui, sans-serif; cursor:pointer; text-align:center; }
@@ -260,6 +266,19 @@
       </div>
       <div class="row">
         <a class="btn" href="videos/geoterrachain-agromarket-v2.mp4" download="GeoTerraChain-QFS-AgroMarket-FR.mp4" data-fr="videos/geoterrachain-agromarket-v2.mp4" data-en="videos/geoterrachain-agromarket-v2.mp4" data-dl-fr="GeoTerraChain-QFS-AgroMarket-FR.mp4" data-dl-en="GeoTerraChain-QFS-AgroMarket-FR.mp4" data-i18n="dl"></a>
+      </div>
+    </section>
+
+    <section class="glass film large" id="afrique-connectee">
+      <h2 data-i18n="afc_h">L'Afrique agricole connectée</h2>
+      <p class="hs" data-i18n="afc_d"></p>
+      <div class="player">
+        <video controls playsinline preload="metadata"
+          data-fr="videos/geoterrachain-afrique-agricole-connectee.mp4" data-en="videos/geoterrachain-afrique-agricole-connectee.mp4"
+          data-poster-fr="videos/affiche-afrique-agricole-connectee.jpg" data-poster-en="videos/affiche-afrique-agricole-connectee.jpg"></video>
+      </div>
+      <div class="row">
+        <a class="btn" href="videos/geoterrachain-afrique-agricole-connectee.mp4" download="GeoTerraChain-QFS-Afrique-agricole-connectee-FR.mp4" data-fr="videos/geoterrachain-afrique-agricole-connectee.mp4" data-en="videos/geoterrachain-afrique-agricole-connectee.mp4" data-dl-fr="GeoTerraChain-QFS-Afrique-agricole-connectee-FR.mp4" data-dl-en="GeoTerraChain-QFS-Afrique-agricole-connectee-FR.mp4" data-i18n="dl"></a>
       </div>
     </section>
   </div>
