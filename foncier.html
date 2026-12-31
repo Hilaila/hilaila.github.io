@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTC FONCIER — Réseau professionnel foncier</title>
+<meta name="description" content="GTC FONCIER, module de GeoTerraChain QFS : géomètres, lotisseurs et vendeurs de terrains créent leur compte professionnel, activé après examen de leurs justificatifs. Gratuit pendant la phase pilote.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GeoTerraChain QFS">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="GTC FONCIER — Réseau professionnel foncier">
+<meta property="og:description" content="Géomètres, lotisseurs et vendeurs de terrains : compte professionnel activé après examen des justificatifs. Gratuit pendant la phase pilote.">
+<meta property="og:image" content="https://hilaila.github.io/videos/apercu-lien.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo GeoTerraChain QFS — Notre Terre · Notre Richesse">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GTC FONCIER — Réseau professionnel foncier">
+<meta name="twitter:description" content="Géomètres, lotisseurs et vendeurs de terrains : compte professionnel activé après examen des justificatifs. Gratuit pendant la phase pilote.">
+<meta name="twitter:image" content="https://hilaila.github.io/videos/apercu-lien.jpg">
+
+<script>
+  // Langue : même réglage que le reste du site (localStorage gtcLang).
+  (function () {
+    var l = null;
+    try { l = localStorage.getItem("gtcLang"); } catch (e) {}
+    if (l !== "fr" && l !== "en") l = (navigator.language || "fr").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
+    document.documentElement.setAttribute("data-lang", l);
+    document.documentElement.lang = l;
+  })();
+</script>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #050505;
+    --gold: #d9a441;
+    --gold-light: #f3ca6c;
+    --white: #f7f7f7;
+    --muted: #9b9b9b;
+    --text: #cfcfcf;
+    --green: #32d583;
+    --red: #ff5d5d;
+    --blue: #5aa7ff;
+    --border: rgba(217,164,65,.25);
+    --border-soft: rgba(255,255,255,.08);
+    --radius: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% -10%, rgba(217,164,65,.13), transparent 45%), linear-gradient(180deg, #050505 0%, #0a0a0a 100%);
+    color: var(--white);
+    font-family: Inter, Arial, sans-serif;
+    line-height: 1.5;
+}
+.wrap { width: 100%; max-width: 1000px; margin: auto; padding: 0 18px 60px; }
+
+header { position: sticky; top: 0; z-index: 50; background: rgba(5,5,5,.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-soft); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 18px; max-width: 1100px; margin: auto; }
+.nav-links { display: none; gap: 20px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.nav-links a { color: var(--muted); text-decoration: none; }
+.nav-links a:hover { color: var(--gold-light); }
+@media (min-width: 900px) { .nav-links { display: flex; } }
+.logo-row img { height: 38px; width: auto; }
+.back-home { font-size: 11px; font-weight: 700; color: var(--muted); text-decoration: none; border: 1px solid rgba(255,255,255,.1); padding: 8px 12px; border-radius: 10px; white-space: nowrap; }
+.back-home:hover { color: var(--gold-light); border-color: var(--border); }
+
+.hero-intro { padding: 48px 0 18px; text-align: center; }
+.hero-intro .eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #C29A3C; font-weight: 800; }
+.hero-intro h1 { font-size: clamp(32px, 7vw, 50px); font-weight: 900; margin-top: 12px; letter-spacing: -1px; }
+.hero-intro .tag { max-width: 640px; margin: 14px auto 0; color: var(--gold-light); font-size: 17px; line-height: 1.6; font-weight: 700; }
+.hero-intro p { max-width: 640px; margin: 14px auto 0; color: var(--text); font-size: 14px; line-height: 1.8; }
+.motto { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+.motto span { font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); color: var(--gold-light); background: rgba(217,164,65,.06); }
+.hero-cta { display: inline-flex; margin-top: 22px; font-size: 13px; font-weight: 800; padding: 14px 22px; border-radius: 12px; text-decoration: none; background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #080808; }
+
+.pilot-note { margin: 22px auto 0; max-width: 760px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border); background: rgba(217,164,65,.05); font-size: 12.5px; color: #eacb83; line-height: 1.7; text-align: left; }
+
+.section { margin-top: 48px; }
+.section h2 { font-size: 21px; font-weight: 800; letter-spacing: -.3px; margin-bottom: 10px; }
+.section .lead { color: var(--text); font-size: 14px; line-height: 1.8; max-width: 760px; }
+.small { font-size: 12px; color: var(--muted); line-height: 1.7; margin-top: 12px; }
+
+.card { border: 1px solid var(--border-soft); border-radius: var(--radius); background: linear-gradient(145deg, rgba(25,25,25,.92), rgba(11,11,11,.92)); padding: 20px; }
+.card.gold { border-color: var(--border); background: linear-gradient(145deg, rgba(217,164,65,.08), rgba(255,255,255,.01)); }
+
+/* Espace professionnel */
+.gate { text-align: center; padding: 34px 18px; }
+.gate .seal { width: 60px; height: 60px; margin: 0 auto 16px; border: 1px solid var(--border); border-radius: 50%; display: grid; place-items: center; font-size: 26px; background: rgba(217,164,65,.06); color: var(--gold-light); }
+.gate p { color: var(--text); font-size: 13px; max-width: 420px; margin: 0 auto 18px; line-height: 1.7; }
+.btn { min-height: 46px; padding: 0 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); background: #151515; color: #fff; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+.btn-primary { background: linear-gradient(135deg, var(--gold-light), var(--gold)); border-color: var(--gold); color: #080808; }
+.btn-danger { border-color: rgba(255,93,93,.45); color: #ffb0b0; }
+.btn-small { min-height: 38px; padding: 0 14px; font-size: 12px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn:focus-visible, .lang button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.row-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+.status { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--gold-light); background: rgba(217,164,65,.1); }
+.status.valide { color: #8ef0bd; border-color: rgba(50,213,131,.35); background: rgba(50,213,131,.1); }
+.status.refuse, .status.suspendu { color: #ffb0b0; border-color: rgba(255,93,93,.35); background: rgba(255,93,93,.1); }
+.status.complement { color: #9fcbff; border-color: rgba(90,167,255,.35); background: rgba(90,167,255,.1); }
+.who { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.who .name { font-size: 16px; font-weight: 800; }
+.who .meta { font-size: 12px; color: var(--muted); }
+.explain { margin-top: 12px; font-size: 13.5px; color: var(--text); line-height: 1.7; }
+.motif { margin-top: 12px; padding: 12px 14px; border-radius: 10px; border-left: 3px solid var(--gold); background: rgba(255,255,255,.03); font-size: 13.5px; line-height: 1.6; }
+.motif b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin-bottom: 4px; }
+
+.block { margin-top: 16px; }
+.block h3 { font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+fieldset { border: 0; }
+legend { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.profils { display: grid; gap: 10px; }
+@media (min-width: 640px) { .profils { grid-template-columns: repeat(3, 1fr); } }
+.profil-opt { position: relative; display: block; padding: 14px; border-radius: 12px; border: 1px solid var(--border-soft); background: rgba(255,255,255,.02); cursor: pointer; }
+.profil-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.profil-opt b { display: block; font-size: 14px; }
+.profil-opt span.d { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+.profil-opt:has(input:checked) { border-color: var(--gold); background: rgba(217,164,65,.08); }
+.profil-opt:has(input:focus-visible) { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.grid2 { display: grid; gap: 12px; margin-top: 14px; }
+@media (min-width: 640px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+.field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
+.field .opt { color: var(--muted); font-weight: 500; }
+.field input, .field select, .field textarea { width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: #0f0f0f; color: #fff; font: inherit; font-size: 14px; }
+.field textarea { min-height: 80px; resize: vertical; }
+.field input[type=file] { padding: 9px; }
+.hint { font-size: 11.5px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+
+.docs { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+.docs li { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-soft); background: rgba(255,255,255,.02); font-size: 12.5px; flex-wrap: wrap; }
+.docs .dn { font-weight: 700; word-break: break-all; }
+.docs .dm { color: var(--muted); font-size: 11.5px; }
+.docs code { font-size: 10.5px; color: #b9b1a0; word-break: break-all; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--text); line-height: 1.6; margin-top: 12px; }
+.check input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--gold); }
+.msg { margin-top: 12px; font-size: 13px; line-height: 1.6; min-height: 1px; }
+.msg.ok { color: #8ef0bd; }
+.msg.err { color: #ffb0b0; }
+.summary { display: grid; gap: 6px; margin-top: 12px; }
+.summary div { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
+.summary div span:first-child { color: var(--muted); }
+.summary div span:last-child { text-align: right; word-break: break-word; }
+
+/* Administration */
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.tabs button { font: inherit; font-size: 12px; font-weight: 700; min-height: 38px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border-soft); background: transparent; color: var(--muted); cursor: pointer; }
+.tabs button[aria-pressed=true] { border-color: var(--gold); color: #080808; background: linear-gradient(135deg, var(--gold-light), var(--gold)); }
+.dossier { margin-top: 12px; }
+.decision-box { margin-top: 12px; padding: 12px; border-radius: 12px; border: 1px dashed var(--border); }
+
+/* Contenu */
+.steps { list-style: none; display: grid; gap: 12px; margin-top: 16px; counter-reset: etape; }
+@media (min-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+.steps li { counter-increment: etape; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+.steps li::before { content: counter(etape); width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 15px; color: #080808; background: linear-gradient(135deg, var(--gold-light), var(--gold)); }
+.steps h3 { font-size: 15px; font-weight: 800; margin-top: 2px; }
+.steps p { color: var(--text); font-size: 13px; line-height: 1.7; margin-top: 4px; }
+.cards3 { display: grid; gap: 14px; margin-top: 16px; }
+@media (min-width: 760px) { .cards3 { grid-template-columns: repeat(3, 1fr); } }
+.cards3 h3 { font-size: 16px; font-weight: 800; color: var(--gold-light); }
+.cards3 dt { font-size: 10.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); margin-top: 12px; }
+.cards3 dd { font-size: 13px; color: var(--text); line-height: 1.6; margin-top: 4px; }
+.list { list-style: none; display: grid; gap: 10px; margin-top: 16px; max-width: 760px; }
+.list li { position: relative; padding-left: 22px; color: var(--text); font-size: 13.5px; line-height: 1.7; }
+.list li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.list li strong { color: var(--white); }
+.phases { display: grid; gap: 12px; margin-top: 16px; }
+@media (min-width: 760px) { .phases { grid-template-columns: repeat(3, 1fr); } }
+.phase .ph { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.phase.now { border-color: var(--gold); }
+.phase.now .ph { color: var(--gold-light); }
+.phase h3 { font-size: 15px; font-weight: 800; margin-top: 6px; }
+.phase p { font-size: 13px; color: var(--text); margin-top: 6px; line-height: 1.6; }
+
+footer { border-top: 1px solid var(--border-soft); padding: 30px 0; margin-top: 40px; text-align: center; }
+footer .copy { font-size: 10.5px; color: #8A8A8A; }
+
+[data-lang="fr"] .en, [data-lang="en"] .fr { display: none !important; }
+.lang { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--border-soft); border-radius: 999px; margin-bottom: 18px; }
+.lang button { font: inherit; font-size: 12px; font-weight: 800; letter-spacing: 1px; min-height: 32px; padding: 6px 14px; border-radius: 999px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.lang button.on { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #080808; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+<style id="gtc-moins-animations">/* Réglage « réduire les animations » du téléphone respecté */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
+</style>
+<script src="reseau.js"></script>
+<script src="clavier.js" defer></script>
+<script src="navigation.js" defer></script>
+<script src="connexion-pi.js"></script>
+</head>
+
+<body>
+
+<header>
+    <div class="nav">
+        <a href="index.html" class="logo-row"><img src="logo-160.webp" alt="GeoTerraChain QFS"></a>
+        <nav class="nav-links">
+            <a href="index.html"><span class="fr">Accueil</span><span class="en">Home</span></a>
+            <a href="tokenisation.html"><span class="fr">Tokeniser</span><span class="en">Tokenise</span></a>
+            <a href="investissement.html"><span class="fr">Investir</span><span class="en">Invest</span></a>
+            <a href="pioneer.html"><span class="fr">Mon espace</span><span class="en">My space</span></a>
+            <a href="guide-aide-geoterrachain-qfs.html"><span class="fr">Guide &amp; Aide</span><span class="en">Help &amp; FAQ</span></a>
+        </nav>
+        <a href="index.html" class="back-home"><span class="fr">← Accueil</span><span class="en">← Home</span></a>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <div class="hero-intro">
+        <div class="lang" role="group" aria-label="Langue / Language">
+            <button type="button" data-l="fr" lang="fr">FR</button>
+            <button type="button" data-l="en" lang="en">EN</button>
+        </div>
+        <div class="eyebrow"><span class="fr">Phase 1 · Phase pilote</span><span class="en">Phase 1 · Pilot phase</span></div>
+        <h1>GTC FONCIER</h1>
+        <p class="tag"><span class="fr">Le réseau professionnel foncier de GeoTerraChain QFS.</span><span class="en">The professional land network of GeoTerraChain QFS.</span></p>
+        <p><span class="fr">Géomètres, lotisseurs et vendeurs de terrains&nbsp;: créez votre compte professionnel. Il est activé après l'examen de vos justificatifs par GeoTerraChain QFS.</span><span class="en">Surveyors, land developers and land sellers: create your professional account. It is activated once GeoTerraChain QFS has reviewed your supporting documents.</span></p>
+        <div class="motto" aria-label="Vérifier, structurer, sécuriser, tracer">
+            <span><span class="fr">Vérifier</span><span class="en">Verify</span></span>
+            <span><span class="fr">Structurer</span><span class="en">Structure</span></span>
+            <span><span class="fr">Sécuriser</span><span class="en">Secure</span></span>
+            <span><span class="fr">Tracer</span><span class="en">Trace</span></span>
+        </div>
+        <a class="hero-cta" href="#espace"><span class="fr">Créer mon compte professionnel ↓</span><span class="en">Create my professional account ↓</span></a>
+        <div class="pilot-note"><span class="fr">Phase pilote&nbsp;: inscription et utilisation gratuites. La validation par GeoTerraChain QFS porte sur vos justificatifs&nbsp;; elle ne remplace pas l'agrément ou l'approbation des autorités compétentes. Les fonctions des phases 2 et 3 ne sont pas encore disponibles.</span><span class="en">Pilot phase: registration and use are free. Validation by GeoTerraChain QFS covers your supporting documents; it does not replace the licence or approval of the competent authorities. Phase 2 and 3 features are not yet available.</span></div>
+    </div>
+
+    <section class="section" id="espace" aria-labelledby="t-espace">
+        <h2 id="t-espace"><span class="fr">Votre espace professionnel</span><span class="en">Your professional space</span></h2>
+        <div class="card gold" id="espace-app" aria-live="polite">
+            <div class="gate">
+                <div class="seal" aria-hidden="true">π</div>
+                <p><span class="fr">Connectez-vous avec Pi pour créer ou suivre votre dossier. Aucune pièce d'identité n'est demandée&nbsp;: votre compte Pi est déjà vérifié par le KYC de Pi. GeoTerraChain QFS ne demande jamais votre phrase de 24 mots.</span><span class="en">Sign in with Pi to create or follow your file. No identity document is requested: your Pi account is already verified by Pi's KYC. GeoTerraChain QFS never asks for your 24-word passphrase.</span></p>
+                <button class="btn btn-primary" id="piLoginBtn" type="button"><span class="fr">π Se connecter avec Pi</span><span class="en">π Sign in with Pi</span></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="admin" aria-labelledby="t-admin" hidden>
+        <h2 id="t-admin"><span class="fr">Administration · dossiers professionnels</span><span class="en">Administration · professional files</span></h2>
+        <p class="lead"><span class="fr">Réservé à l'administration de GeoTerraChain QFS. Chaque décision est inscrite au journal d'audit.</span><span class="en">For GeoTerraChain QFS administrators only. Every decision is recorded in the audit log.</span></p>
+        <div id="admin-app" aria-live="polite"></div>
+    </section>
+
+    <section class="section" aria-labelledby="t-etapes">
+        <h2 id="t-etapes"><span class="fr">Comment ça marche</span><span class="en">How it works</span></h2>
+        <ol class="steps">
+            <li><div><h3><span class="fr">Connexion avec Pi</span><span class="en">Sign in with Pi</span></h3><p><span class="fr">Votre compte Pi vérifié (KYC fait chez Pi) suffit&nbsp;: aucune pièce d'identité n'est demandée.</span><span class="en">Your verified Pi account (KYC done with Pi) is enough: no identity document is requested.</span></p></div></li>
+            <li><div><h3><span class="fr">Votre fiche professionnelle</span><span class="en">Your professional profile</span></h3><p><span class="fr">Profil (géomètre, lotisseur ou vendeur), nom ou structure, ville et coordonnées professionnelles.</span><span class="en">Profile (surveyor, land developer or seller), name or organisation, city and professional contact details.</span></p></div></li>
+            <li><div><h3><span class="fr">Vos justificatifs</span><span class="en">Your supporting documents</span></h3><p><span class="fr">Agrément, registre du commerce, autorisation de lotissement ou mandat&nbsp;: PDF ou photo, 10&nbsp;Mo au plus. Chaque fichier reçoit une empreinte SHA-256.</span><span class="en">Licence, trade register, subdivision permit or mandate: PDF or photo, 10 MB at most. Each file receives a SHA-256 fingerprint.</span></p></div></li>
+            <li><div><h3><span class="fr">Examen et activation</span><span class="en">Review and activation</span></h3><p><span class="fr">GeoTerraChain QFS examine votre dossier&nbsp;: validé, complément demandé ou refusé, toujours avec un motif écrit.</span><span class="en">GeoTerraChain QFS reviews your file: approved, more information requested or declined, always with a written reason.</span></p></div></li>
+        </ol>
+    </section>
+
+    <section class="section" aria-labelledby="t-profils">
+        <h2 id="t-profils"><span class="fr">Trois profils professionnels</span><span class="en">Three professional profiles</span></h2>
+        <div class="cards3">
+            <div class="card">
+                <h3><span class="fr">Géomètre</span><span class="en">Surveyor</span></h3>
+                <dl>
+                    <dt><span class="fr">Aujourd'hui</span><span class="en">Today</span></dt><dd><span class="fr">Compte professionnel et justificatifs examinés.</span><span class="en">Professional account and reviewed documents.</span></dd>
+                    <dt><span class="fr">Avec la phase 2</span><span class="en">With phase 2</span></dt><dd><span class="fr">Déposer relevés topographiques, plans et rapports techniques&nbsp;; être reconnu sur plusieurs projets.</span><span class="en">Upload topographic surveys, plans and technical reports; be credited on several projects.</span></dd>
+                </dl>
+            </div>
+            <div class="card">
+                <h3><span class="fr">Lotisseur</span><span class="en">Land developer</span></h3>
+                <dl>
+                    <dt><span class="fr">Aujourd'hui</span><span class="en">Today</span></dt><dd><span class="fr">Compte professionnel et justificatifs examinés.</span><span class="en">Professional account and reviewed documents.</span></dd>
+                    <dt><span class="fr">Avec la phase 2</span><span class="en">With phase 2</span></dt><dd><span class="fr">Enregistrer ses lotissements et parcelles, publier superficies, prix et documents, suivre les demandes.</span><span class="en">Register subdivisions and plots, publish areas, prices and documents, follow requests.</span></dd>
+                </dl>
+            </div>
+            <div class="card">
+                <h3><span class="fr">Vendeur de terrains</span><span class="en">Land seller</span></h3>
+                <dl>
+                    <dt><span class="fr">Aujourd'hui</span><span class="en">Today</span></dt><dd><span class="fr">Compte professionnel et justificatifs examinés.</span><span class="en">Professional account and reviewed documents.</span></dd>
+                    <dt><span class="fr">Avec la phase 2</span><span class="en">With phase 2</span></dt><dd><span class="fr">Publier ses parcelles selon son mandat, présenter les documents disponibles, suivre les demandes des acheteurs.</span><span class="en">Publish plots under a mandate, show available documents, follow buyers' requests.</span></dd>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="t-regles">
+        <h2 id="t-regles"><span class="fr">Les règles de sécurité</span><span class="en">Security rules</span></h2>
+        <ul class="list">
+            <li><span class="fr"><strong>Inscription libre, aucun privilège avant validation&nbsp;:</strong> un compte non validé ne peut exercer aucune fonction professionnelle.</span><span class="en"><strong>Open registration, no privilege before approval:</strong> an account that is not approved cannot use any professional feature.</span></li>
+            <li><span class="fr"><strong>Décisions motivées&nbsp;:</strong> seule l'administration active, refuse ou suspend un compte, avec un motif écrit visible par le professionnel.</span><span class="en"><strong>Reasoned decisions:</strong> only administrators approve, decline or suspend an account, with a written reason shown to the professional.</span></li>
+            <li><span class="fr"><strong>Chacun son dossier&nbsp;:</strong> un professionnel ne voit que son propre dossier&nbsp;; les justificatifs sont dans un espace de stockage privé.</span><span class="en"><strong>Each to their own file:</strong> a professional only sees their own file; documents are kept in private storage.</span></li>
+            <li><span class="fr"><strong>Justificatifs scellés&nbsp;:</strong> chaque fichier reçoit une empreinte SHA-256 et ne peut plus être modifié ni supprimé.</span><span class="en"><strong>Sealed documents:</strong> each file receives a SHA-256 fingerprint and can no longer be changed or deleted.</span></li>
+            <li><span class="fr"><strong>Tout est tracé&nbsp;:</strong> inscription, envoi de justificatifs, soumission et décision sont inscrits au journal d'audit.</span><span class="en"><strong>Everything is traced:</strong> registration, document uploads, submission and decision are recorded in the audit log.</span></li>
+            <li><span class="fr"><strong>Pas de confusion avec l'État&nbsp;:</strong> la validation par GeoTerraChain QFS ne remplace pas l'approbation des autorités foncières compétentes.</span><span class="en"><strong>No confusion with the State:</strong> validation by GeoTerraChain QFS does not replace the approval of the competent land authorities.</span></li>
+        </ul>
+    </section>
+
+    <section class="section" aria-labelledby="t-phases">
+        <h2 id="t-phases"><span class="fr">Le déploiement en trois phases</span><span class="en">Rollout in three phases</span></h2>
+        <div class="phases">
+            <div class="card phase now"><div class="ph"><span class="fr">Phase 1 · en cours</span><span class="en">Phase 1 · now</span></div><h3><span class="fr">Comptes professionnels</span><span class="en">Professional accounts</span></h3><p><span class="fr">Inscription, justificatifs, examen et activation par l'administration.</span><span class="en">Registration, documents, review and activation by administrators.</span></p></div>
+            <div class="card phase"><div class="ph"><span class="fr">Phase 2 · à venir</span><span class="en">Phase 2 · coming</span></div><h3><span class="fr">Lotissements et parcelles</span><span class="en">Subdivisions and plots</span></h3><p><span class="fr">Lotissements, parcelles, plans, rapports des géomètres et publications contrôlées.</span><span class="en">Subdivisions, plots, plans, surveyors' reports and checked listings.</span></p></div>
+            <div class="card phase"><div class="ph"><span class="fr">Phase 3 · à venir</span><span class="en">Phase 3 · coming</span></div><h3><span class="fr">Acheteurs et tokenisation</span><span class="en">Buyers and tokenization</span></h3><p><span class="fr">Mise en relation avec les acheteurs, vérification avancée, puis tokenisation GTCπ des seuls actifs dont les conditions juridiques et techniques sont remplies.</span><span class="en">Matching with buyers, advanced checks, then GTCπ tokenization only for assets that meet the legal and technical conditions.</span></p></div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="copy"><span class="fr">© 2026 GeoTerraChain QFS · Projet indépendant · Phase pilote</span><span class="en">© 2026 GeoTerraChain QFS · Independent project · Pilot phase</span></div>
+</footer>
+
+<script>
+/* GeoTerraChain QFS — GTC FONCIER, phase 1 : espace professionnel et administration.
+   Le serveur (fonction /api/investment/documents, actions « foncier-… ») vérifie l'identité Pi
+   à chaque demande. Aucune phrase secrète, aucune clé, aucune pièce d'identité n'est demandée. */
+const CONFIG = {
+    API: "https://geoterrachain-qfs-vercel.vercel.app/api/investment/documents",
+    PI_SANDBOX: false,
+    TIMEOUT_MS: 25000,
+    MAX_OCTETS: 10 * 1024 * 1024,
+    MAX_PAR_ENVOI: 5
+};
+
+const etat = { token: null, username: null, dossier: null, documents: [], admin: false, liste: null, filtre: "soumis", decision: null, liens: {}, erreur: "" };
+
+function $(id) { return document.getElementById(id); }
+function lang() { return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "fr"; }
+function esc(v) {
+    return String(v == null ? "" : v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
+}
+/* Texte bilingue : les deux langues sont écrites, la feuille de style montre la bonne. */
+function b(fr, en) { return `<span class="fr">${fr}</span><span class="en">${en}</span>`; }
+function date(iso) {
+    if (!iso) return "—";
+    const d = new Date(iso);
+    return b(esc(d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })), esc(d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })));
+}
+function taille(n) { n = Number(n) || 0; return n >= 1048576 ? (n / 1048576).toFixed(1) + " Mo" : Math.max(1, Math.round(n / 1024)) + " ko"; }
+
+const PROFILS = {
+    geometre: ["Géomètre", "Surveyor", "Relevés, plans, bornage et rapports techniques.", "Surveys, plans, boundary marking and technical reports."],
+    lotisseur: ["Lotisseur", "Land developer", "Lotissements, parcelles et commercialisation.", "Subdivisions, plots and sales."],
+    vendeur: ["Vendeur de terrains", "Land seller", "Vente de parcelles, en propre ou sous mandat.", "Selling plots, own or under mandate."]
+};
+const STATUTS = {
+    brouillon: ["Brouillon", "Draft", "Complétez votre fiche, ajoutez vos justificatifs, puis soumettez votre dossier.", "Complete your profile, add your documents, then submit your file."],
+    soumis: ["En cours d'examen", "Under review", "GeoTerraChain QFS examine vos justificatifs. La décision s'affichera ici.", "GeoTerraChain QFS is reviewing your documents. The decision will be shown here."],
+    complement: ["Complément demandé", "More information requested", "Corrigez ou complétez votre dossier selon le motif ci-dessous, puis soumettez-le à nouveau.", "Correct or complete your file as explained below, then submit it again."],
+    valide: ["Compte professionnel validé", "Professional account approved", "Vos justificatifs ont été examinés par GeoTerraChain QFS. Cette validation ne remplace pas l'agrément des autorités compétentes. Les fonctions professionnelles (lotissements, parcelles, plans, rapports) ouvriront avec la phase 2.", "Your documents were reviewed by GeoTerraChain QFS. This validation does not replace the licence of the competent authorities. Professional features (subdivisions, plots, plans, reports) will open with phase 2."],
+    refuse: ["Dossier refusé", "Application declined", "Votre dossier n'a pas été validé. Le motif est indiqué ci-dessous.", "Your file was not approved. The reason is shown below."],
+    suspendu: ["Compte suspendu", "Account suspended", "Votre compte professionnel est suspendu. Le motif est indiqué ci-dessous.", "Your professional account is suspended. The reason is shown below."]
+};
+const TYPES_DOC = {
+    agrement: ["Agrément ou inscription à l'ordre", "Licence or professional registration"],
+    registre_commerce: ["Registre du commerce (RCCM)", "Trade register (RCCM)"],
+    autorisation: ["Autorisation ou arrêté de lotissement", "Subdivision permit or order"],
+    mandat: ["Mandat de vente", "Sales mandate"],
+    attestation: ["Attestation professionnelle", "Professional certificate"],
+    autre: ["Autre justificatif", "Other document"]
+};
+const CONSEILS = {
+    geometre: ["Conseillé : agrément ou attestation d'inscription à l'ordre.", "Suggested: licence or professional registration certificate."],
+    lotisseur: ["Conseillé : registre du commerce et autorisation de lotissement.", "Suggested: trade register and subdivision permit."],
+    vendeur: ["Conseillé : mandat de vente ou attestation professionnelle.", "Suggested: sales mandate or professional certificate."]
+};
+const ERREURS = {
+    FONCIER_NOT_READY: ["Le module GTC FONCIER est en préparation : les inscriptions ouvriront très bientôt.", "The GTC FONCIER module is being prepared: registrations will open very soon."],
+    DOSSIER_LOCKED: ["Votre dossier ne peut plus être modifié à ce stade.", "Your file can no longer be changed at this stage."],
+    DOSSIER_NOT_FOUND: ["Enregistrez d'abord votre fiche professionnelle.", "Save your professional profile first."],
+    DOCUMENTS_REQUIRED: ["Ajoutez au moins un justificatif avant de soumettre.", "Add at least one document before submitting."],
+    ENGAGEMENT_REQUIRED: ["Cochez la case d'engagement pour soumettre.", "Tick the commitment box to submit."],
+    INVALID_PROFIL: ["Choisissez votre profil : géomètre, lotisseur ou vendeur.", "Choose your profile: surveyor, land developer or seller."],
+    MISSING_FIELD_NOM: ["Indiquez votre nom ou celui de votre structure.", "Enter your name or your organisation's name."],
+    MISSING_FIELD_PAYS: ["Indiquez le pays.", "Enter the country."],
+    MISSING_FIELD_VILLE: ["Indiquez la ville.", "Enter the city."],
+    INVALID_TELEPHONE: ["Numéro de téléphone invalide (chiffres et espaces, + au début).", "Invalid phone number (digits and spaces, + at the start)."],
+    INVALID_EMAIL: ["Adresse e-mail invalide.", "Invalid email address."],
+    NO_FILES: ["Choisissez au moins un fichier.", "Choose at least one file."],
+    FILE_TYPE_NOT_ALLOWED: ["Formats acceptés : PDF, JPEG ou PNG.", "Accepted formats: PDF, JPEG or PNG."],
+    INVALID_DOCUMENT_TYPE: ["Choisissez le type de justificatif.", "Choose the type of document."],
+    FILE_TOO_LARGE: ["Chaque fichier doit faire 10 Mo au plus.", "Each file must be 10 MB or less."],
+    FILES_TOO_LARGE: ["25 Mo au plus par envoi.", "25 MB at most per upload."],
+    TOO_MANY_FILES: ["5 fichiers au plus par envoi.", "5 files at most per upload."],
+    TOO_MANY_DOCUMENTS: ["10 justificatifs au plus par dossier.", "10 documents at most per file."],
+    MISSING_UPLOADS: ["Un fichier n'est pas arrivé. Recommencez l'envoi.", "A file did not arrive. Please upload again."],
+    UNKNOWN_ATTEMPT: ["Envoi introuvable. Recommencez l'envoi.", "Upload not found. Please upload again."],
+    TOO_MANY_REQUESTS: ["Trop de demandes. Réessayez dans un moment.", "Too many requests. Try again in a while."],
+    MOTIF_REQUIRED: ["Indiquez le motif (5 caractères au moins).", "Enter the reason (at least 5 characters)."],
+    TRANSITION_NOT_ALLOWED: ["Cette décision n'est plus possible pour ce dossier : la liste a été actualisée.", "This decision is no longer possible for this file: the list has been refreshed."],
+    FORBIDDEN: ["Action réservée à l'administration.", "Action reserved for administrators."],
+    MISSING_ACCESS_TOKEN: ["Connectez-vous avec Pi.", "Sign in with Pi."],
+    TIMEOUT: ["Le serveur ne répond pas. Vérifiez votre connexion internet et réessayez.", "The server is not responding. Check your internet connection and try again."],
+    NETWORK: ["Connexion impossible avec le serveur. Vérifiez votre connexion internet.", "Cannot reach the server. Check your internet connection."],
+    UPLOAD: ["L'envoi d'un fichier a été interrompu. Vérifiez votre connexion et recommencez.", "A file upload was interrupted. Check your connection and try again."]
+};
+function erreurTexte(code) {
+    const e = ERREURS[code];
+    return e ? b(esc(e[0]), esc(e[1])) : b("Une erreur est survenue (" + esc(code) + "). Réessayez.", "Something went wrong (" + esc(code) + "). Please try again.");
+}
+
+/* ---------- Appels au serveur ---------- */
+async function appel(action, extra = {}) {
+    const ctrl = new AbortController();
+    const minuteur = setTimeout(() => ctrl.abort(), CONFIG.TIMEOUT_MS);
+    let r, data;
+    try {
+        r = await fetch(CONFIG.API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ accessToken: etat.token, action, ...extra }),
+            signal: ctrl.signal
+        });
+        data = await r.json().catch(() => ({}));
+    } catch (e) {
+        const err = new Error(e && e.name === "AbortError" ? "TIMEOUT" : "NETWORK");
+        throw err;
+    } finally { clearTimeout(minuteur); }
+    if (!r.ok || !data.ok) throw new Error(String(data.error || ("HTTP_" + r.status)));
+    return data;
+}
+
+/* ---------- Connexion Pi ---------- */
+async function connexion() {
+    etat.erreur = "";
+    if (typeof window.Pi === "undefined") {
+        etat.erreur = lang() === "en" ? "Open GeoTerraChain QFS in the Pi Browser to sign in." : "Ouvrez GeoTerraChain QFS dans le Pi Browser pour vous connecter.";
+        return;
+    }
+    const btn = $("piLoginBtn");
+    if (btn) btn.disabled = true;
+    try {
+        Pi.init({ version: "2.0", sandbox: CONFIG.PI_SANDBOX });
+        const auth = await Pi.authenticate(["username"], () => {});
+        etat.token = auth.accessToken;
+        etat.username = auth.user && auth.user.username ? auth.user.username : null;
+    } catch (e) {
+        etat.erreur = (e && e.message) || (lang() === "en" ? "Pi sign-in failed." : "Connexion Pi impossible.");
+        if (btn) btn.disabled = false;
+        return;
+    }
+    await charger();
+}
+
+async function charger() {
+    $("espace-app").innerHTML = `<p class="explain">${b("⏳ Chargement de votre dossier…", "⏳ Loading your file…")}</p>`;
+    try {
+        const r = await appel("foncier-dossier");
+        etat.dossier = r.professionnel;
+        etat.documents = r.documents || [];
+        etat.admin = !!r.admin;
+        rendreEspace();
+        if (etat.admin) { $("admin").hidden = false; chargerAdmin(); }
+    } catch (e) {
+        $("espace-app").innerHTML = `<p class="msg err" role="alert">${erreurTexte(e.message)}</p>
+            <div class="row-btns"><button class="btn btn-small" type="button" id="reessayer">${b("Réessayer", "Try again")}</button></div>`;
+        $("reessayer").addEventListener("click", charger);
+    }
+}
+
+/* ---------- Espace du professionnel ---------- */
+function modifiable() { return !etat.dossier || etat.dossier.statut === "brouillon" || etat.dossier.statut === "complement"; }
+
+function rendreEspace() {
+    const d = etat.dossier;
+    let html = "";
+    if (d) {
+        const s = STATUTS[d.statut] || [d.statut, d.statut, "", ""];
+        const p = PROFILS[d.profil] || [d.profil, d.profil];
+        html += `<div class="who"><span class="status ${esc(d.statut)}">${b(esc(s[0]), esc(s[1]))}</span>
+            <div><div class="name">${esc(d.nom)}</div><div class="meta">${b(esc(p[0]), esc(p[1]))} · @${esc(d.pi_username || etat.username || "")}</div></div></div>
+            <p class="explain">${b(esc(s[2]), esc(s[3]))}</p>`;
+        if (d.motif && ["complement", "refuse", "suspendu"].includes(d.statut)) {
+            html += `<div class="motif"><b>${b("Motif", "Reason")}</b>${esc(d.motif)}</div>`;
+        }
+    } else {
+        html += `<div class="who"><span class="status">${b("Nouveau dossier", "New file")}</span><div class="meta">@${esc(etat.username || "")}</div></div>
+            <p class="explain">${b("Choisissez votre profil et remplissez votre fiche. Vous pourrez ensuite ajouter vos justificatifs.", "Choose your profile and fill in your details. You will then be able to add your documents.")}</p>`;
+    }
+
+    if (modifiable()) html += formulaire(d);
+    else html += resume(d);
+
+    if (d) html += blocDocuments();
+    if (d && modifiable()) html += blocSoumission();
+
+    $("espace-app").innerHTML = html;
+    brancherEspace();
+}
+
+function formulaire(d) {
+    d = d || {};
+    const v = k => esc(d[k] == null ? "" : d[k]);
+    const radios = Object.keys(PROFILS).map(k => `
+        <label class="profil-opt"><input type="radio" name="profil" value="${k}" ${d.profil === k ? "checked" : ""}>
+        <b>${b(esc(PROFILS[k][0]), esc(PROFILS[k][1]))}</b><span class="d">${b(esc(PROFILS[k][2]), esc(PROFILS[k][3]))}</span></label>`).join("");
+    return `<form class="block" id="fiche" novalidate>
+        <h3>${b("1. Votre fiche professionnelle", "1. Your professional profile")}</h3>
+        <fieldset><legend>${b("Profil", "Profile")}</legend><div class="profils">${radios}</div></fieldset>
+        <div class="grid2">
+            <div class="field"><label for="f-nom">${b("Nom ou raison sociale", "Name or company name")}</label><input id="f-nom" name="nom" maxlength="120" autocomplete="name" value="${v("nom")}" required></div>
+            <div class="field"><label for="f-structure">${b("Cabinet ou société", "Firm or company")} <span class="opt">${b("(facultatif)", "(optional)")}</span></label><input id="f-structure" name="structure" maxlength="160" autocomplete="organization" value="${v("structure")}"></div>
+            <div class="field"><label for="f-pays">${b("Pays", "Country")}</label><input id="f-pays" name="pays" maxlength="60" autocomplete="country-name" value="${d.pays ? v("pays") : "Côte d'Ivoire"}" required></div>
+            <div class="field"><label for="f-ville">${b("Ville", "City")}</label><input id="f-ville" name="ville" maxlength="80" autocomplete="address-level2" value="${v("ville")}" required></div>
+            <div class="field"><label for="f-tel">${b("Téléphone professionnel", "Professional phone")} <span class="opt">${b("(facultatif)", "(optional)")}</span></label><input id="f-tel" name="telephone" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" value="${v("telephone")}"></div>
+            <div class="field"><label for="f-email">${b("E-mail professionnel", "Professional email")} <span class="opt">${b("(facultatif)", "(optional)")}</span></label><input id="f-email" name="email" type="email" maxlength="160" autocomplete="email" value="${v("email")}"></div>
+            <div class="field"><label for="f-num">${b("N° d'agrément, d'inscription ou RCCM", "Licence, registration or RCCM no.")} <span class="opt">${b("(facultatif)", "(optional)")}</span></label><input id="f-num" name="numero_professionnel" maxlength="80" value="${v("numero_professionnel")}"></div>
+            <div class="field"><label for="f-zones">${b("Zones d'intervention", "Areas of work")} <span class="opt">${b("(facultatif)", "(optional)")}</span></label><input id="f-zones" name="zones" maxlength="300" value="${v("zones")}"></div>
+        </div>
+        <p class="hint">${b("Ces informations servent uniquement à examiner votre dossier. Elles ne sont pas publiées : seuls vous et l'administration de GeoTerraChain QFS les voient. Voir la", "This information is only used to review your file. It is not published: only you and GeoTerraChain QFS administrators can see it. See the")} <a href="privacy.html#collectees" style="color:var(--gold-light)">${b("politique de confidentialité", "privacy policy")}</a>.</p>
+        <div class="row-btns"><button class="btn btn-primary" type="submit" id="btn-fiche">${d.id ? b("Enregistrer les modifications", "Save changes") : b("Créer mon dossier", "Create my file")}</button></div>
+        <p class="msg" id="msg-fiche" role="status"></p>
+    </form>`;
+}
+
+function resume(d) {
+    const p = PROFILS[d.profil] || [d.profil, d.profil];
+    const ligne = (fr, en, val) => val ? `<div><span>${b(fr, en)}</span><span>${val}</span></div>` : "";
+    return `<div class="block"><h3>${b("Votre fiche professionnelle", "Your professional profile")}</h3><div class="summary">
+        ${ligne("Profil", "Profile", b(esc(p[0]), esc(p[1])))}
+        ${ligne("Nom", "Name", esc(d.nom))}
+        ${ligne("Structure", "Organisation", esc(d.structure || ""))}
+        ${ligne("Ville", "City", esc(d.ville + ", " + d.pays))}
+        ${ligne("Téléphone", "Phone", esc(d.telephone || ""))}
+        ${ligne("E-mail", "Email", esc(d.email || ""))}
+        ${ligne("N° professionnel", "Professional no.", esc(d.numero_professionnel || ""))}
+        ${ligne("Zones", "Areas", esc(d.zones || ""))}
+        ${ligne("Soumis le", "Submitted on", d.soumis_le ? date(d.soumis_le) : "")}
+        ${ligne("Décision le", "Decision on", d.decide_le ? date(d.decide_le) : "")}
+    </div></div>`;
+}
+
+function optionsTypes() {
+    return Object.keys(TYPES_DOC).map(k => `<option value="${k}" data-fr="${esc(TYPES_DOC[k][0])}" data-en="${esc(TYPES_DOC[k][1])}">${esc(TYPES_DOC[k][lang() === "en" ? 1 : 0])}</option>`).join("");
+}
+
+function blocDocuments() {
+    const liste = etat.documents.length
+        ? `<ul class="docs">${etat.documents.map(x => `<li><div><div class="dn">${esc(x.nom)}</div>
+            <div class="dm">${b(esc((TYPES_DOC[x.type_document] || [x.type_document])[0]), esc((TYPES_DOC[x.type_document] || [x.type_document, x.type_document])[1]))} · ${taille(x.taille)} · ${date(x.created_at)}</div>
+            <code title="SHA-256">SHA-256 ${esc(x.sha256)}</code></div></li>`).join("")}</ul>`
+        : `<p class="hint">${b("Aucun justificatif pour l'instant.", "No document yet.")}</p>`;
+    let ajout = "";
+    if (modifiable()) {
+        const c = CONSEILS[etat.dossier.profil] || ["", ""];
+        ajout = `<div class="grid2">
+            <div class="field"><label for="d-type">${b("Type de justificatif", "Type of document")}</label><select id="d-type">${optionsTypes()}</select></div>
+            <div class="field"><label for="d-fichiers">${b("Fichiers (PDF, JPEG ou PNG, 10 Mo au plus)", "Files (PDF, JPEG or PNG, 10 MB at most)")}</label><input id="d-fichiers" type="file" accept="application/pdf,image/jpeg,image/png" multiple></div>
+        </div>
+        <p class="hint">${b(esc(c[0]), esc(c[1]))} ${b("Aucune pièce d'identité n'est demandée.", "No identity document is requested.")}</p>
+        <div class="row-btns"><button class="btn" type="button" id="btn-envoi">${b("Envoyer les fichiers", "Upload files")}</button></div>
+        <p class="msg" id="msg-docs" role="status"></p>`;
+    }
+    return `<div class="block"><h3>${b("2. Vos justificatifs", "2. Your supporting documents")} (${etat.documents.length}/10)</h3>${liste}${ajout}</div>`;
+}
+
+function blocSoumission() {
+    return `<div class="block"><h3>${b("3. Soumettre votre dossier", "3. Submit your file")}</h3>
+        <label class="check"><input type="checkbox" id="engagement">
+        <span>${b("Je certifie que ces informations et ces justificatifs sont exacts et que j'ai le droit de les transmettre.", "I certify that this information and these documents are accurate and that I am entitled to share them.")}</span></label>
+        <div class="row-btns"><button class="btn btn-primary" type="button" id="btn-soumettre" ${etat.documents.length ? "" : "disabled"}>${b("Soumettre à l'examen", "Submit for review")}</button></div>
+        ${etat.documents.length ? "" : `<p class="hint">${b("Ajoutez au moins un justificatif pour pouvoir soumettre.", "Add at least one document to be able to submit.")}</p>`}
+        <p class="msg" id="msg-soumettre" role="status"></p></div>`;
+}
+
+function message(id, ok, html) { const m = $(id); if (!m) return; m.className = "msg " + (ok ? "ok" : "err"); m.innerHTML = html; }
+
+function brancherEspace() {
+    const f = $("fiche");
+    if (f) f.addEventListener("submit", async ev => {
+        ev.preventDefault();
+        const fd = new FormData(f);
+        const valeurs = Object.fromEntries(["profil", "nom", "structure", "pays", "ville", "telephone", "email", "numero_professionnel", "zones"].map(k => [k, String(fd.get(k) || "")]));
+        if (!valeurs.profil) return message("msg-fiche", false, erreurTexte("INVALID_PROFIL"));
+        const btn = $("btn-fiche"); btn.disabled = true;
+        try {
+            const r = await appel("foncier-enregistrer", valeurs);
+            etat.dossier = r.professionnel;
+            rendreEspace();
+            message("msg-fiche", true, b("✓ Dossier enregistré. Ajoutez maintenant vos justificatifs.", "✓ File saved. Now add your documents."));
+        } catch (e) { btn.disabled = false; message("msg-fiche", false, erreurTexte(e.message)); }
+    });
+    const env = $("btn-envoi");
+    if (env) env.addEventListener("click", envoyer);
+    const sou = $("btn-soumettre");
+    if (sou) sou.addEventListener("click", soumettre);
+}
+
+async function envoyer() {
+    const fichiers = Array.from($("d-fichiers").files || []);
+    const type = $("d-type").value;
+    if (!fichiers.length) return message("msg-docs", false, erreurTexte("NO_FILES"));
+    if (fichiers.length > CONFIG.MAX_PAR_ENVOI) return message("msg-docs", false, erreurTexte("TOO_MANY_FILES"));
+    if (fichiers.some(f => f.size > CONFIG.MAX_OCTETS)) return message("msg-docs", false, erreurTexte("FILE_TOO_LARGE"));
+    const btn = $("btn-envoi"); btn.disabled = true;
+    try {
+        message("msg-docs", true, b("Préparation de l'envoi…", "Preparing upload…"));
+        const prep = await appel("foncier-envoi", { files: fichiers.map(f => ({ name: f.name, type: f.type, size: f.size, type_document: type })) });
+        for (const up of prep.uploads) {
+            const f = fichiers[up.index - 1];
+            message("msg-docs", true, b(`Envoi ${up.index}/${fichiers.length} : ${esc(f.name)}…`, `Uploading ${up.index}/${fichiers.length}: ${esc(f.name)}…`));
+            let r;
+            try { r = await fetch(up.signedUrl, { method: "PUT", headers: { "Content-Type": up.type }, body: f }); }
+            catch (e) { throw new Error("UPLOAD"); }
+            if (!r.ok) throw new Error("UPLOAD");
+        }
+        message("msg-docs", true, b("Vérification et scellement (SHA-256)…", "Checking and sealing (SHA-256)…"));
+        const fin = await appel("foncier-envoye", { attempt: prep.attempt });
+        etat.documents = fin.documents || [];
+        rendreEspace();
+        message("msg-docs", true, b("✓ Justificatifs enregistrés et scellés.", "✓ Documents saved and sealed."));
+    } catch (e) { btn.disabled = false; message("msg-docs", false, erreurTexte(e.message)); }
+}
+
+async function soumettre() {
+    if (!$("engagement").checked) return message("msg-soumettre", false, erreurTexte("ENGAGEMENT_REQUIRED"));
+    const btn = $("btn-soumettre"); btn.disabled = true;
+    try {
+        const r = await appel("foncier-soumettre", { engagement: true });
+        etat.dossier = r.professionnel;
+        rendreEspace();
+        if (etat.admin) chargerAdmin();
+    } catch (e) { btn.disabled = false; message("msg-soumettre", false, erreurTexte(e.message)); }
+}
+
+/* ---------- Administration ---------- */
+const FILTRES = [["soumis", "À examiner", "To review"], ["complement", "À compléter", "Awaiting info"], ["valide", "Validés", "Approved"], ["suspendu", "Suspendus", "Suspended"], ["refuse", "Refusés", "Declined"]];
+const ACTIONS_ADMIN = {
+    soumis: [["valider", "Valider", "Approve", "btn-primary"], ["completer", "Demander un complément", "Request more information", ""], ["refuser", "Refuser", "Decline", "btn-danger"]],
+    valide: [["suspendre", "Suspendre", "Suspend", "btn-danger"]],
+    suspendu: [["reactiver", "Réactiver", "Reactivate", "btn-primary"]]
+};
+const AVEC_MOTIF = ["completer", "refuser", "suspendre"];
+
+async function chargerAdmin() {
+    const zone = $("admin-app");
+    zone.innerHTML = `<p class="explain">${b("⏳ Chargement des dossiers…", "⏳ Loading files…")}</p>`;
+    try {
+        etat.liste = await appel("foncier-admin-liste");
+        rendreAdmin();
+    } catch (e) {
+        zone.innerHTML = `<p class="msg err" role="alert">${erreurTexte(e.message)}</p>`;
+    }
+}
+
+function rendreAdmin() {
+    const zone = $("admin-app");
+    const dossiers = (etat.liste && etat.liste.dossiers) || [];
+    const compte = s => dossiers.filter(d => d.statut === s).length;
+    let html = `<div class="tabs" role="group" aria-label="Filtre">${FILTRES.map(f => `<button type="button" data-f="${f[0]}" aria-pressed="${etat.filtre === f[0]}">${b(f[1], f[2])} (${compte(f[0])})</button>`).join("")}</div>
+        <p class="hint">${b("Brouillons non soumis :", "Unsubmitted drafts:")} ${Number(etat.liste && etat.liste.brouillons) || 0}</p>`;
+    const visibles = dossiers.filter(d => d.statut === etat.filtre);
+    if (!visibles.length) html += `<p class="explain">${b("Aucun dossier dans cette liste.", "No file in this list.")}</p>`;
+    visibles.forEach(d => {
+        const p = PROFILS[d.profil] || [d.profil, d.profil];
+        const ligne = (fr, en, val) => val ? `<div><span>${b(fr, en)}</span><span>${val}</span></div>` : "";
+        const docs = (d.documents || []).map(x => {
+            const lien = etat.liens[x.id];
+            return `<li><div><div class="dn">${esc(x.nom)}</div><div class="dm">${b(esc((TYPES_DOC[x.type_document] || [x.type_document])[0]), esc((TYPES_DOC[x.type_document] || [x.type_document, x.type_document])[1]))} · ${taille(x.taille)}</div><code>SHA-256 ${esc(x.sha256)}</code></div>
+                ${lien ? `<a class="btn btn-small btn-primary" href="${esc(lien)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">${b("Ouvrir (5 min)", "Open (5 min)")}</a>` : `<button class="btn btn-small" type="button" data-doc="${esc(x.id)}">${b("Obtenir le lien", "Get link")}</button>`}</li>`;
+        }).join("");
+        const enCours = etat.decision && etat.decision.id === d.id ? etat.decision : null;
+        let decisions = (ACTIONS_ADMIN[d.statut] || []).map(a => `<button class="btn btn-small ${a[3]}" type="button" data-dec="${a[0]}" data-id="${esc(d.id)}">${b(a[1], a[2])}</button>`).join("");
+        if (enCours) {
+            const a = (ACTIONS_ADMIN[d.statut] || []).find(x => x[0] === enCours.decision) || ["", "", ""];
+            decisions = `<div class="decision-box">
+                <p class="explain" style="margin-top:0"><strong>${b("Confirmer : " + esc(a[1]), "Confirm: " + esc(a[2]))}</strong></p>
+                ${AVEC_MOTIF.includes(enCours.decision) ? `<div class="field" style="margin-top:8px"><label for="motif-${esc(d.id)}">${b("Motif (visible par le professionnel)", "Reason (shown to the professional)")}</label><textarea id="motif-${esc(d.id)}" maxlength="600"></textarea></div>` : ""}
+                <div class="row-btns"><button class="btn btn-small btn-primary" type="button" data-confirmer="${esc(d.id)}">${b("Confirmer", "Confirm")}</button><button class="btn btn-small" type="button" data-annuler="1">${b("Annuler", "Cancel")}</button></div>
+                <p class="msg" id="msg-dec-${esc(d.id)}" role="status"></p></div>`;
+        }
+        html += `<div class="card dossier"><div class="who"><span class="status ${esc(d.statut)}">${b(esc((STATUTS[d.statut] || [d.statut])[0]), esc((STATUTS[d.statut] || [d.statut, d.statut])[1]))}</span>
+            <div><div class="name">${esc(d.nom)}</div><div class="meta">${b(esc(p[0]), esc(p[1]))} · @${esc(d.pi_username || "")}</div></div></div>
+            <div class="summary">
+                ${ligne("Structure", "Organisation", esc(d.structure || ""))}
+                ${ligne("Ville", "City", esc(d.ville + ", " + d.pays))}
+                ${ligne("Téléphone", "Phone", esc(d.telephone || ""))}
+                ${ligne("E-mail", "Email", esc(d.email || ""))}
+                ${ligne("N° professionnel", "Professional no.", esc(d.numero_professionnel || ""))}
+                ${ligne("Zones", "Areas", esc(d.zones || ""))}
+                ${ligne("Soumis le", "Submitted on", d.soumis_le ? date(d.soumis_le) : "")}
+                ${ligne("Décision le", "Decision on", d.decide_le ? date(d.decide_le) : "")}
+            </div>
+            ${d.motif ? `<div class="motif"><b>${b("Dernier motif", "Last reason")}</b>${esc(d.motif)}</div>` : ""}
+            <ul class="docs">${docs}</ul>
+            <div class="row-btns">${decisions}</div></div>`;
+    });
+    zone.innerHTML = html;
+    zone.querySelectorAll("[data-f]").forEach(x => x.addEventListener("click", () => { etat.filtre = x.dataset.f; etat.decision = null; rendreAdmin(); }));
+    zone.querySelectorAll("[data-doc]").forEach(x => x.addEventListener("click", () => lienDocument(x)));
+    zone.querySelectorAll("[data-dec]").forEach(x => x.addEventListener("click", () => { etat.decision = { id: x.dataset.id, decision: x.dataset.dec }; rendreAdmin(); const t = $("motif-" + x.dataset.id); if (t) t.focus(); }));
+    zone.querySelectorAll("[data-annuler]").forEach(x => x.addEventListener("click", () => { etat.decision = null; rendreAdmin(); }));
+    zone.querySelectorAll("[data-confirmer]").forEach(x => x.addEventListener("click", () => decider(x)));
+}
+
+async function lienDocument(btn) {
+    btn.disabled = true;
+    try {
+        const r = await appel("foncier-admin-document", { documentId: btn.dataset.doc });
+        etat.liens[btn.dataset.doc] = r.url;
+        setTimeout(() => { delete etat.liens[btn.dataset.doc]; if (!etat.decision) rendreAdmin(); }, 280000);
+        rendreAdmin();
+    } catch (e) { btn.disabled = false; btn.insertAdjacentHTML("afterend", `<span class="msg err">${erreurTexte(e.message)}</span>`); }
+}
+
+async function decider(btn) {
+    const id = btn.dataset.confirmer, dec = etat.decision;
+    const t = $("motif-" + id);
+    btn.disabled = true;
+    try {
+        await appel("foncier-admin-decision", { professionnelId: id, decision: dec.decision, motif: t ? t.value : "" });
+        etat.decision = null;
+        await chargerAdmin();
+        if (etat.dossier && etat.dossier.id === id) charger();
+    } catch (e) {
+        btn.disabled = false;
+        message("msg-dec-" + id, false, erreurTexte(e.message));
+        if (e.message === "TRANSITION_NOT_ALLOWED") { etat.decision = null; setTimeout(chargerAdmin, 1500); }
+    }
+}
+
+/* ---------- Langue ---------- */
+(function () {
+    var root = document.documentElement;
+    var TITRES = { fr: "GTC FONCIER — Réseau professionnel foncier", en: "GTC FONCIER — Professional land network" };
+    function setLang(l) {
+        l = l === "en" ? "en" : "fr";
+        root.setAttribute("data-lang", l); root.lang = l; document.title = TITRES[l];
+        document.querySelectorAll(".lang button").forEach(function (x) {
+            var on = x.getAttribute("data-l") === l;
+            x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        document.querySelectorAll("option[data-fr]").forEach(function (o) { o.textContent = o.getAttribute("data-" + l); });
+    }
+    document.querySelectorAll(".lang button").forEach(function (x) {
+        x.addEventListener("click", function () {
+            var l = x.getAttribute("data-l");
+            try { localStorage.setItem("gtcLang", l); } catch (e) {}
+            setLang(l);
+        });
+    });
+    setLang(root.getAttribute("data-lang"));
+})();
+
+document.addEventListener("DOMContentLoaded", function () {
+    /* Sphère de connexion Pi (connexion-pi.js) : la page ne continue qu'après la vraie connexion. */
+    if (window.GTCConnexion) GTCConnexion.lier($("piLoginBtn"), {
+        lancer: () => connexion(),
+        reussi: () => !!etat.token,
+        nom: () => etat.username || "",
+        erreur: () => etat.erreur
+    });
+    else $("piLoginBtn").addEventListener("click", connexion);
+});
+</script>
+
+</body>
+</html>

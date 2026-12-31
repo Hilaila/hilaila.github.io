@@ -18,6 +18,7 @@
     { g: "app", f: "investissement.html", fr: "Investir", en: "Invest" },
     { g: "app", f: "marketplace.html", fr: "Marché agro-pastoral (démonstration)", en: "Agro-pastoral market (demo)" },
     { g: "app", f: "pioneer.html", fr: "Mon espace Pioneer", en: "My Pioneer space" },
+    { g: "app", f: "foncier.html", fr: "GTC FONCIER : espace professionnel (géomètres, lotisseurs, vendeurs)", en: "GTC FONCIER: professional space (surveyors, developers, sellers)" },
     { g: "app", f: "pool-gtcp.html", fr: "Pool GTCπ (Pi Testnet)", en: "GTCπ pool (Pi Testnet)", testnet: true },
     { g: "savoir", f: "pourquoi.html", fr: "Pourquoi GeoTerraChain QFS ?", en: "Why GeoTerraChain QFS?" },
     { g: "savoir", f: "vision-geoterrachain-qfs-premium-v2.html", fr: "Vision 2026", en: "Vision 2026" },

@@ -27,6 +27,7 @@ const PAGES = [
   { pg: "tokenisation.html", btn: "#piLoginBtn", apres: () => document.getElementById("piLoginBtn").textContent.includes("@Testeur") },
   { pg: "investissement.html", btn: "#piLoginBtn", apres: () => document.getElementById("piStatusBadge").textContent.includes("@Testeur") },
   { pg: "pioneer.html", btn: "#piLoginBtn", apres: () => true },
+  { pg: "foncier.html", btn: "#piLoginBtn", apres: () => true },
   { pg: "historique.html", btn: "#loginBtn", apres: () => document.getElementById("login").classList.contains("hide") }
 ];
 
