@@ -27,6 +27,7 @@
     { g: "savoir", f: "guide.html", fr: "Guide de tokenisation (7 étapes)", en: "Tokenisation guide (7 steps)" },
     { g: "savoir", f: "guide-aide-geoterrachain-qfs.html", fr: "Guide & Aide (questions, assistant)", en: "Help & FAQ (questions, assistant)" },
     { g: "savoir", f: "campagne.html", fr: "Le film", en: "The film" },
+    { g: "savoir", f: "campagne.html#gtc-foncier", fr: "Le film GTC FONCIER", en: "The GTC FONCIER film" },
     { g: "savoir", f: "mises-a-jour.html", fr: "Mises à jour", en: "Updates" },
     { g: "savoir", f: "gtcp-verification.html", fr: "Vérifier le jeton GTCπ", en: "Verify the GTCπ token" },
     { g: "legal", f: "privacy.html", fr: "Confidentialité", en: "Privacy" },

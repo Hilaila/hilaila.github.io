@@ -40,7 +40,7 @@ async function open(b, pg, lang = "fr", w = 390) {
   const listees = await p.evaluate(() => (window.GTCMenu && GTCMenu.pages) || []);
   const manquantes = reelles.filter(f => !listees.includes(f));
   check(manquantes.length === 0, "Menu : toutes les pages y figurent" + (manquantes.length ? " (manque : " + manquantes.join(", ") + ")" : ""));
-  check(listees.every(f => fs.existsSync(path.join(ROOT, f))), "Menu : chaque lien mène à une page existante");
+  check(listees.every(f => fs.existsSync(path.join(ROOT, f.split("#")[0]))), "Menu : chaque lien mène à une page existante");
   await ctx.close();
 
   // 2. Bouton et menu sur chaque page (téléphone).
