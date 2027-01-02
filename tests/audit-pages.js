@@ -25,7 +25,7 @@ const srv = http.createServer((req, res) => {
 }).listen(PORT);
 
 const PI_STUB = `window.Pi = { init(){}, authenticate(){ return Promise.reject(new Error("stub")) }, createPayment(){}, openShareDialog(){}, nativeFeaturesList(){ return Promise.resolve([]) } };`;
-const SITES_PI = new Set(["socialchain.app", "minepi.com"]); // sites officiels de Pi, seuls liens extérieurs admis
+const SITES_PI = new Set(["socialchain.app", "minepi.com", "youtu.be"]); // sites officiels de Pi + chaîne YouTube GeoTerraChain QFS (autorisé par la fondatrice)
 const NETWORK_NOISE = /Failed to fetch|NetworkError|net::|ERR_|Failed to load resource/;
 
 (async () => {
